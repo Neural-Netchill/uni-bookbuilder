@@ -20,7 +20,7 @@ Quick start still ends with the table of choices, so that nobody is surprised by
 ## Round 1: what and where
 1. **School and semester.** Options from what you know, e.g. "SDU, S1 Autumn 2026".
 2. **Courses.** All of this semester's / start with one (recommended for a first try) / pick some.
-3. **Folder.** The new empty folder they created: confirm its name and place.
+3. **Folder and old files.** Confirm the name and place of the study folder. Do they already have course files somewhere? Copy them in sorted (originals stay) / reorganize that folder itself / leave them. Details and safety questions: `reorganize.md`.
 4. **Sources.** Which of the places in guide.md section 5 they have, and what you may download without asking each time.
 
 ## Round 2: the books
@@ -44,7 +44,7 @@ Ask only if relevant: calendar reminders (off unless wanted; then 1 week and 2 d
 
 ## Close it
 Show a table of all choices, defaults included, and ask "Is this right, or do you want to change anything?" After the yes:
-1. Set up the folder (`folder.md`) and write every choice into CLAUDE.md.
+1. Files they already have: sort them first (`reorganize.md`). Then set up the folder (`folder.md`) and write every choice into CLAUDE.md.
 2. Put colours, font and translated labels in `_system/look.json` (`build.md`).
 3. Collect and file the material (`sources.md`).
 4. **Sample first:** build lecture 1 of one course, plus one slim theme from it (only the books they chose). Run a coverage check on the sample too (`build.md`). Ask about depth, look and tone, again with choices. Write changes into CLAUDE.md.

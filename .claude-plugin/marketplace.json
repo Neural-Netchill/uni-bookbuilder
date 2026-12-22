@@ -1,0 +1,12 @@
+{
+  "name": "neural-netchill-study",
+  "description": "Uni Bookbuilder: study books and a tidy study folder from your own course material",
+  "owner": { "name": "Neural-Netchill" },
+  "plugins": [
+    {
+      "name": "uni-bookbuilder",
+      "source": "./plugin",
+      "description": "Turns your course material into Word study books and keeps your study folder in order."
+    }
+  ]
+}

@@ -4,28 +4,37 @@
 
 A free skill for Claude and other AI helpers. It reads your slides, exercises and exam info, writes the books, and keeps your study folder in order.
 
-**[Download the skill (ZIP)](https://github.com/Neural-Netchill/uni-bookbuilder/raw/main/docs/uni-bookbuilder.zip)** · [Website](https://neural-netchill.github.io/uni-bookbuilder/)
+**[Install it](#install-it-in-claude)** · [Website](https://neural-netchill.github.io/uni-bookbuilder/)
 
 | Main book: understand the course | Slim book: revise for the exam |
 |---|---|
 | ![A page from a main book](docs/img/main-book.png) | ![The same topic in the slim book](docs/img/slim-book.png) |
 
+**Already have a messy folder?** It can sort your existing files by semester, course and lecture. You see the full old-to-new list first, and nothing moves before you say yes.
+
 Take both books, only one, or another version: shorter, exam-only, an exercise book, or your own idea. You choose per course and can change it later.
 
 ## Install it in Claude
 
-1. Download the ZIP. Do not unpack it.
-2. In Claude: **Settings → Capabilities**, and switch on code execution and file creation.
-3. **Plugins → Add → Upload plugin**, and pick the ZIP. If your sidebar says *Customize*: **Skills → + → Upload a skill**.
-4. Start a new chat and write: *"Set up my study books with uni-bookbuilder."*
+1. In Claude, open **Settings → Capabilities** and switch on code execution and file creation.
+2. Open **Plugins** (or **Customize → Plugins**), then **Add → Add marketplace**.
+3. Paste this link: `https://github.com/Neural-Netchill/uni-bookbuilder`
+4. Add **Uni Bookbuilder** from the list.
+5. Start a new chat and write: *"Set up my study books with uni-bookbuilder."*
+
+**Just pasting the link into a chat does not install it.** Claude can read the page, but the skill is not saved for your next chat.
+
+**No "Add marketplace"?** [Download the ZIP](https://github.com/Neural-Netchill/uni-bookbuilder/raw/main/docs/uni-bookbuilder.zip), do not unpack it, and choose **Add → Upload plugin**, or in older menus **Customize → Skills → + → Upload a skill**. With the ZIP you install new versions yourself.
 
 It then guides you through the rest and asks you a few multiple-choice questions before it builds anything.
 
-It installs on every Claude plan. Working directly in a folder on your computer, or in your browser, needs a paid plan. Without one, you upload files to the chat and save what comes back. ([Claude's guide to skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude))
+It installs on every Claude plan. Working directly in a folder on your computer, or in your browser, needs a paid plan. Without one, you upload files to the chat and save what comes back. (Claude's guides: [plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude), [skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude))
+
+**In Claude Code:** `/plugin install uni-bookbuilder --marketplace Neural-Netchill/uni-bookbuilder`
 
 ## Use it in another AI tool
 
-Unpack the ZIP and put the `uni-bookbuilder` folder where your tool looks for skills (for Codex: `.agents/skills`). No skills in your tool? Put the folder inside your study folder and write: *"Read uni-bookbuilder/SKILL.md and follow it."*
+[Download the ZIP](https://github.com/Neural-Netchill/uni-bookbuilder/raw/main/docs/uni-bookbuilder.zip), unpack it and put the `uni-bookbuilder` folder where your tool looks for skills (for Codex: `.agents/skills`). No skills in your tool? Put the folder inside your study folder and write: *"Read uni-bookbuilder/SKILL.md and follow it."*
 
 The tool must be able to read files and run Python and Node.js. So far the skill has only been tested in Claude.
 
@@ -37,6 +46,7 @@ The tool must be able to read files and run Python and Node.js. So far the skill
 | "when is my next exam?" | Dates, form and aids, with the source |
 | "quiz me on lecture 3" | Questions one at a time, with feedback |
 | "plan my exam prep" | A day-by-day plan up to the exam |
+| "sort my old folder" | Files you already have, put in order after your yes |
 | "make the solutions shorter" | The rule is changed and remembered |
 
 What you write in the own-notes boxes stays when a book is updated.
@@ -53,7 +63,8 @@ What you write in the own-notes boxes stays when a book is updated.
 
 | Folder | Contents |
 |---|---|
-| `uni-bookbuilder/` | The skill: instructions, build code, an example course |
+| `plugin/` | The skill: instructions, build code, an example course |
+| `.claude-plugin/` | Lets Claude install it from the link |
 | `docs/` | The website and the ZIP |
 
 Something wrong or missing? [Report it here](https://github.com/Neural-Netchill/uni-bookbuilder/issues). Changes per version are in [CHANGELOG.md](CHANGELOG.md).

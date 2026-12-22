@@ -42,7 +42,7 @@ Ready-made looks:
 - **Printing in black and white:** `"colors": { "title": "000000", "h1": "000000", "h2": "333333", "text": "000000", "link": "000000", "label": "F2F2F2", "hdr": "E6E6E6", "formula": "F7F7F7", "key": "F2F2F2", "keyline": "888888", "ai": "E6E6E6", "aitext": "333333", "rule": "F2F2F2", "ex": "F7F7F7" }`. Links stay underlined.
 - **Easier to read:** `"font": "Verdana", "size": 12`. Look at tables afterwards; wide ones may need fewer words.
 
- For another language, translate every text inside `tr('...')` in the engine; the English text is the key. Never edit the engine for one course.
+For another language, translate every text inside `tr('...')` in the engine; the English text is the key. Never edit the engine for one course.
 
 ## 4. Build and look
 ```

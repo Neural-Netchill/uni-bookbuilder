@@ -23,7 +23,9 @@ You manage this folder completely: names, places and the index. That only works 
    ├─ engine/                the code, copied from the skill
    ├─ books/<semester> - <course>/   the text of each book, pictures, notes
    ├─ inbox/                 new book files waiting to be saved
-   ├─ backups/               the previous version of each book
+   ├─ backups/               the last three versions of each book, copies from before a move
+   ├─ archive/               old things the student wants out of the way (only when needed)
+   ├─ reorganize/            plan and log of moved files (only when needed)
    ├─ register.csv           where each file came from
    └─ look.json              only if the student changed colours, font or labels
 ```
@@ -71,9 +73,11 @@ python _system/engine/folder.py check .
 - **INDEX.md** is generated. Never edit it by hand.
 - They link to each other. If two disagree: CLAUDE.md wins on rules, STATUS.md on progress, INDEX.md on what files exist.
 
-## Moving an existing folder into this structure
-1. Work on nothing until the student has seen a full old → new list, including what stays as it is.
-2. Make a list of all files with sizes and checksums. Prefer a full copy as backup if there is room.
-3. After the yes: create the structure, move the files, register them, compare checksums with the list.
-4. Books made before this system: move them, then register them with `deliver` (new file = the same book) so that later edits are noticed. Their text is not in `_system/books/` yet; `build.md` explains how to continue an existing book.
-5. Report duplicates and leftovers. Delete only what the student names.
+## Folders that already exist
+The student has course files in other folders, or wants an existing folder sorted: `reorganize.md`.
+
+Books made with this method before the system existed: after the move, register each one once, so that later edits are noticed. The command changes nothing in the file:
+```
+python _system/engine/folder.py deliver . "<the book>" "<the same book, path inside the study folder>"
+```
+Their text is not in `_system/books/` yet; `build.md`, section 6, explains how to continue them.

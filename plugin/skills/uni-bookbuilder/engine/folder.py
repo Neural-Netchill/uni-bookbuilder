@@ -76,7 +76,7 @@ def cmd_init(a):
         print('engine version', version(root / '_system' / 'engine'))
     tpl = here.parent / 'assets' / 'templates'
     for n in ['CLAUDE.md', 'AGENTS.md', 'STATUS.md']:
-        if (root / n).exists(): print('kept existing', n)
+        if (root / n).exists(): print('kept existing', n, '' if 'uni-bookbuilder' in (root / n).read_text(encoding='utf-8', errors='replace') or '_system' in (root / n).read_text(encoding='utf-8', errors='replace') else "<- the student's own file, not the guide file: ask where it may go, then run init again")
         elif (tpl / n).exists(): shutil.copyfile(tpl / n, root / n); print('created', n, '(fill in every {{...}})')
     if not reg_path(root).exists(): write_reg(root, {})
     cmd_index(argparse.Namespace(root=str(root)))
@@ -149,6 +149,11 @@ def cmd_deliver(a):
     notes = {}
     if out.exists():
         cur, b = md5(out), books.get(key)
+        if not b and cur == md5(new):                                   # a book made before this system: only register it
+            books[key] = dict(md5=cur, delivered=today())
+            if out.suffix == '.docx': books[key]['body'] = N.fingerprint(out)
+            write_books(root, books); print('registered, file unchanged:', key); return
+        if out.samefile(new): die('the new file and the saved book are the same file; give the newly built file')
         if not b: die(f'{key} exists but was not delivered by this system. Ask the student before touching it')
         if out.suffix == '.docx':
             try: notes = N.extract(out)
@@ -178,10 +183,18 @@ def keep_versions(root, key, out, n=3):
         if p(i).exists(): os.replace(p(i), p(i + 1))
     shutil.copyfile(out, p(1))
 
+PROJECT = ('.git', 'node_modules', 'package.json', 'pyvenv.cfg')
+def is_project(d): return any((d / x).exists() for x in PROJECT)
 def walk(root):
+    projects = {}
+    def in_project(p):
+        for d in p.parents:
+            if d == root: return False
+            if d not in projects: projects[d] = is_project(d)
+            if projects[d]: return True
     for p in sorted(root.rglob('*'), key=lambda x: x.as_posix().lower()):
         r = p.relative_to(root)
-        if p.is_file() and r.parts[0] != '_system' and not any(s.startswith('.') for s in r.parts) and p.name.lower() not in SKIP and not p.name.startswith('~$'): yield p
+        if p.is_file() and r.parts[0] != '_system' and not any(s.startswith('.') for s in r.parts) and p.name.lower() not in SKIP and not p.name.startswith('~$') and not in_project(p): yield p
 
 def esc(s): return (s or '').replace('|', '\\|').replace('\n', ' ')
 def href(p): return '<' + p.replace('<', '%3C').replace('>', '%3E') + '>'
@@ -193,6 +206,8 @@ def report(root):
 
 def cmd_index(a):
     root = root_of(a.root); need_system(root)
+    idx = root / 'INDEX.md'
+    if idx.exists() and 'folder.py index' not in idx.read_text(encoding='utf-8', errors='replace'): die("INDEX.md is the student's own file. Ask where it may go (another name or folder), then run this again")
     reg, books, files, new, gone = report(root)
     out = ['# INDEX: where everything is', '', 'Made by `_system/engine/folder.py index`. Do not edit by hand; run it again after any change.',
            '', 'Rules and choices: [CLAUDE.md](CLAUDE.md) · What is done and open: [STATUS.md](STATUS.md)', '',

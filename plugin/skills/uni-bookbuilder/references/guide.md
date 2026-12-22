@@ -7,9 +7,9 @@ For the first conversation only. Aim for a short, friendly walk-through; do not 
 Cover these points in your own words, in the student's language:
 - Two books per course: the **main book** has everything, the **slim book** is for quick study. They can also take only one of them, or another version.
 - Exam dates, rules, aids and old exams collected in one place per course.
-- One folder that you name, sort and keep up to date. Say the keyword ("update books") and you look for new material and add it.
+- One folder that you name, sort and keep up to date. Files they already have can be sorted into it. Say the keyword ("update books") and you look for new material and add it.
 - Colours: red titles, blue text, green links, black formulas. A yellow label marks everything that does not come from the teacher.
-- The boxes for their own notes stay empty.
+- The boxes for their own notes are left to them.
 - You never take graded tests for them, type passwords, or delete files without asking.
 
 Also say that what they type in the own-notes boxes is kept when a book is updated, and that they should not edit other parts of the book directly: they tell you, and you change it.
@@ -35,9 +35,9 @@ Tell them in one line which mode applies:
 
 Checked December 2026. Menus change; if a name differs, look for the closest match, and check support.claude.com when stuck.
 
-1. **Install the skill.** Settings: switch on code execution and file creation. Then Plugins → Add → Upload plugin, and choose the ZIP. Works on the free plan too.
-2. **Folder (paid plans).** Install the Claude desktop app and keep it open. Create one new, empty folder, for example `SDU` or the school's name, on the desktop or in Documents. Add it to the chat, and add the Downloads folder as well, because course files land there.
-   *Avoid a folder that already has files; if they have old course files, you will copy them in later.*
+1. **Install the skill,** if it is not installed yet (they may have pasted the link into a chat; that helps in this chat only and saves nothing). Settings → Capabilities: switch on code execution and file creation. Then Plugins (or Customize → Plugins) → Add → **Add marketplace**, paste `https://github.com/Neural-Netchill/uni-bookbuilder`, and add *Uni Bookbuilder*. Works on the free plan too. If that is not possible: Add → Upload plugin, with the ZIP from the website. Then start a new chat.
+2. **Folder (paid plans).** Install the Claude desktop app and keep it open. Create one new, empty folder, for example `SDU` or the school's name, on the desktop or in Documents, or pick the school folder they already have. Add it to the chat, and add the Downloads folder as well, because course files land there.
+   *Course files in other folders already? You can sort them into this structure (`reorganize.md`). Add those folders to the chat too. Nothing moves before they have seen the list and said yes.*
 3. **Browser (paid plans, Google Chrome).** Install the "Claude in Chrome" extension, sign in, then switch it on under connectors and in this chat.
 4. **Calendar (optional).** Connect Google Calendar on the connectors page.
 5. **Project (recommended).** Make one project for the semester and always work there, so chats stay together. The folder itself is the real memory.
@@ -79,3 +79,4 @@ Show this short list once, when the first book is ready. Use their own keyword.
 | "plan my exam prep" | A day-by-day plan up to the exam |
 | "make the solutions shorter" | The rule is changed and remembered |
 | "add my new courses" | The next semester set up beside this one |
+| "sort my old folder" | Files they already have, sorted into the structure after a yes |

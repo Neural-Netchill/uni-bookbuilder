@@ -1,0 +1,9 @@
+{
+  "name": "uni-bookbuilder",
+  "displayName": "Uni Bookbuilder",
+  "version": "1.2.0",
+  "description": "Turns your course material into Word study books (a complete main book and a slim one for revision) and keeps your study folder in order.",
+  "author": { "name": "Neural-Netchill", "url": "https://github.com/Neural-Netchill" },
+  "homepage": "https://neural-netchill.github.io/uni-bookbuilder/",
+  "license": "LicenseRef-Personal-Study"
+}

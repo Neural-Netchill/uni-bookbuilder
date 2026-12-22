@@ -1,5 +1,11 @@
 # Changes
 
+## 1.2.0 (December 2026)
+- Sorts folders you already have: full old-to-new list first, then a backup, the move, and an undo.
+- Installs from a link in Claude, so there is no ZIP to download.
+- New licence: free for your own studies, no selling or passing on copies.
+- Fixed: a study book made earlier can be registered, and your own INDEX.md is never overwritten.
+
 ## 1.1.0 (December 2026)
 - What you write in the own-notes boxes is kept when a book is updated.
 - Quick start: fewer questions for those who want the standard setup.

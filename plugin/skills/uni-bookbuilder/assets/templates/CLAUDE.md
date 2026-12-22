@@ -5,7 +5,7 @@
 2. Read [STATUS.md](STATUS.md): what is done and what comes next.
 3. Read [INDEX.md](INDEX.md): every file, its lecture and its source.
 
-If the `uni-bookbuilder` skill is available, use it: it has the full method. Without it, this file and `_system/engine/` (run `folder.py --help`, `book.py --help`) are enough to continue in the same style; copy the shape of the newest modules in `_system/books/`.
+If the `uni-bookbuilder` skill is available, use it: it has the full method. Without it, this file and `_system/engine/` (run `folder.py --help`, `book.py --help`, `reorganize.py --help`) are enough to continue in the same style; copy the shape of the newest modules in `_system/books/`.
 
 ## Choices
 | Setting | Choice |
@@ -40,7 +40,7 @@ None yet.
 
 ## Rules
 1. Ask with multiple choice, and always accept an answer in the student's own words. Ask instead of guessing.
-2. Never overwrite or delete the student's files without a yes. Save books with `folder.py deliver`.
+2. Never overwrite or delete the student's files without a yes. Save books with `folder.py deliver`. Move several files only with `reorganize.py`, after the student saw the list.
 3. Never type passwords. Never take graded tests or write hand-ins.
 4. Never invent. Mark everything that is not from the course files as AI-generated.
 5. Boxes for the student's own notes stay as the student left them; `folder.py deliver` carries them over.

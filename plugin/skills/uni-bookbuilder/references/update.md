@@ -29,5 +29,8 @@ Ask only: which books or version, exam form (if not found), extras, and anything
 3. In CLAUDE.md move the old courses to "Finished"; their folders stay as they are and are no longer checked.
 4. Cross-course links may point to finished courses.
 
+## Sorting old or messy files
+The student wants files from another folder added, or the study folder itself is messy: `reorganize.md`. A few loose files that `check` reports: ask where they belong and use `folder.py file`.
+
 ## Changing the rules
 When the student wants something different ("shorter solutions", "call them seminars"): confirm it, write it in CLAUDE.md with the date, and ask whether it applies from now on or to finished books too.
