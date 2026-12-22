@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uni Bookbuilder: two study books per course</title>
+<meta name="description" content="A free AI skill that turns your course material into a complete main book and a slim quick-study book, and keeps your study folder in order.">
+<meta property="og:title" content="Uni Bookbuilder">
+<meta property="og:description" content="Turns your course material into two study books per course.">
+<style>
+@font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--red:#7a0c0c;--blue:#1f3a6e;--green:#1e6b2e;--desk:#dfe7f4;--sheet:#fff;--note:#fff3c4;--line:#bfc9db}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sheet);color:var(--blue);font:400 1.125rem/1.6 Atkinson,Verdana,sans-serif}
+h1,h2,h3{font-family:Literata,Georgia,serif;color:var(--red);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.2vw,4.1rem);font-weight:640;letter-spacing:-.02em}
+h2{font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:620;letter-spacing:-.01em;margin-bottom:1.5rem}
+h3{font-size:1.25rem;font-weight:640;margin-bottom:.35rem}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:var(--green);text-underline-offset:.18em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+code{font:inherit;font-weight:700}
+.wrap{width:min(100% - 2.5rem,70rem);margin-inline:auto}
+section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.desk{background:var(--desk)}
+
+.hero{background:var(--desk);overflow:hidden;padding-block:clamp(2.5rem,6vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.lead{font-size:1.25rem;margin-top:1.4rem;max-width:36ch}
+.get{display:inline-block;background:var(--green);color:#fff;font-weight:700;text-decoration:none;padding:.85rem 1.5rem;border-radius:6px;margin-top:.6rem}
+.get:hover{background:#164f22}
+.small{font-size:1rem;margin-top:1rem}
+
+.books{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(1.6rem,3vw,2.6rem);align-items:end}
+.books figure{margin:0}
+.books img{display:block;width:100%;height:auto;background:#fff}
+.books figcaption{margin-top:1.7rem;font-size:1rem;line-height:1.4}
+.books strong{display:block;font-family:Literata,Georgia,serif;font-size:1.2rem;color:var(--red)}
+/* thickness of the paper stack: the main book is thick, the slim book is thin */
+.thick img{box-shadow:2px 2px 0 #fff,3px 3px 0 var(--line),5px 5px 0 #fff,6px 6px 0 var(--line),8px 8px 0 #fff,9px 9px 0 var(--line),11px 11px 0 #fff,12px 12px 0 var(--line),14px 14px 0 #fff,15px 15px 0 var(--line),17px 17px 0 #fff,18px 18px 0 #93a3c2}
+.thin img{box-shadow:2px 2px 0 #fff,3px 3px 0 #93a3c2}
+
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.85rem 1rem;border:1px solid var(--line)}
+thead th{background:#f9e4e4;color:var(--red)}
+tbody th{background:#f1f4fa;width:22%}
+.say{background:var(--sheet)}
+.say th{width:42%}
+.scroll{overflow-x:auto}
+
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:640 2.6rem/1 Literata,Georgia,serif;color:var(--red);margin-bottom:.7rem}
+.steps p{font-size:1.05rem;margin:0}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree{background:var(--sheet);padding:1.5rem 1.75rem}
+.tree ul{margin-left:.5rem;padding-left:1.25rem;border-left:2px solid var(--line)}
+.tree li{padding:.2rem 0}
+.tree span{color:#52658c}
+
+.install ol{margin:0;padding-left:1.4rem;max-width:62ch}
+.install li{padding:.3rem 0 .3rem .3rem}
+.install li::marker{font-weight:700;color:var(--red)}
+details{border-top:1px solid var(--line);padding:1.1rem 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:640 1.3rem/1.3 Literata,Georgia,serif;color:var(--red)}
+details>*:not(summary){margin-top:1rem}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem 3.5rem}
+.facts p{margin:0}
+mark{background:var(--note);color:#6b4f00;font-weight:700;font-style:italic;padding:0 .3em}
+footer{padding:2rem 0 3rem;font-size:1rem}
+footer p{margin:0}
+
+@media (max-width:56rem){
+ .hero .wrap,.two{grid-template-columns:minmax(0,1fr)}
+ .lead{max-width:46ch}
+ .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:36rem){
+ .steps,.facts{grid-template-columns:1fr}
+ .steps li{display:grid;grid-template-columns:3rem 1fr}
+ .steps li::before{grid-row:span 2;margin:0}
+ .books{gap:1.8rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Your course material, turned into two study books</h1>
+   <p class="lead">Uni Bookbuilder is a free skill for Claude and other AI helpers. It reads your slides, exercises and exam info, writes the books, and keeps your study folder in order.</p>
+   <a class="get" href="uni-bookbuilder.zip" download>Download the skill (ZIP)</a>
+   <p class="small"><a href="#install">How to install it</a></p>
+  </div>
+  <div class="books">
+   <figure class="thick"><img src="img/main-book.png" width="910" height="1286" alt="A page from a main book: lecture 1 with an overview box, a table of cost types and a graph from the slides"><figcaption><strong>Main book</strong>Everything in the course, lecture by lecture</figcaption></figure>
+   <figure class="thin"><img src="img/slim-book.png" width="910" height="1286" alt="The same topic in the slim book: a one-minute summary, a short table, the graph, the formulas and one example"><figcaption><strong>Slim book</strong>The same topic, short enough to revise from</figcaption></figure>
+  </div>
+ </div>
+</header>
+
+<main>
+<section>
+ <div class="wrap">
+  <h2>What goes in each book</h2>
+  <div class="scroll"><table>
+   <thead><tr><th></th><th>Main book</th><th>Slim book</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Use it to</th><td>Understand the course</td><td>Revise before the exam</td></tr>
+    <tr><th scope="row">Sorted by</th><td>Lecture</td><td>Theme</td></tr>
+    <tr><th scope="row">Contains</th><td>Every slide topic, all exercises with worked solutions, cases, glossary, formulas, practice questions</td><td>A one-minute summary per theme, key ideas in plain words, the course’s own examples, typical mistakes, a formula sheet</td></tr>
+    <tr><th scope="row">Exam info</th><td>Date, form, aids and rules, also saved in the course’s Exam folder</td><td>Exam aids and practice exams are offered when they fit your exam</td></tr>
+    <tr><th scope="row">File type</th><td>Word, with clickable links</td><td>Word and PDF</td></tr>
+   </tbody>
+  </table></div>
+  <h3 style="margin-top:2.5rem">Take both, one, or another version</h3>
+  <p>Both books are the standard. You can also ask for only one of them, or for a changed version: shorter, only what the exam covers, an exercise book, or your own idea. You can choose per course and change your mind later.</p>
+ </div>
+</section>
+
+<section class="desk">
+ <div class="wrap">
+  <h2>How it goes</h2>
+  <ol class="steps">
+   <li><h3>Set up</h3><p>The first time, it walks you through the folder, the browser and the settings, one step at a time.</p></li>
+   <li><h3>Answer questions</h3><p>A short multiple-choice interview: your courses, how much detail you want, which extras. Your own words work too.</p></li>
+   <li><h3>Check a sample</h3><p>You get one lecture first. Say what should change before it writes the rest.</p></li>
+   <li><h3>Say “update books”</h3><p>It looks for new material and adds it to the books. You can pick another phrase.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section>
+ <div class="wrap two">
+  <div>
+   <h2>One folder, always in order</h2>
+   <p>You make one empty folder with your school’s name. The AI names the files, sorts them by semester and course, and writes down what it did.</p>
+   <p>Those notes (CLAUDE.md, STATUS.md and INDEX.md) let any later chat, or another AI, carry on where the last one stopped.</p>
+   <p>It works for any course, semester and school. New semesters go beside the old ones.</p>
+  </div>
+  <ul class="tree" style="background:var(--desk)">
+   <li><strong>Your school</strong>
+    <ul>
+     <li>CLAUDE.md <span>rules and your choices</span></li>
+     <li>STATUS.md <span>what is done, what is next</span></li>
+     <li>INDEX.md <span>every file and where it is used</span></li>
+     <li><strong>S1 Autumn 2026</strong>
+      <ul><li><strong>Your course</strong>
+       <ul><li>Main Book</li><li>Slim Book</li><li>Exam</li><li>Lectures</li><li>Exercises</li><li>Extra material</li></ul></li></ul></li>
+     <li><strong>S2 Spring 2027</strong></li>
+    </ul></li>
+  </ul>
+ </div>
+</section>
+
+<section class="desk">
+ <div class="wrap">
+  <h2>What you can say</h2>
+  <div class="scroll"><table class="say">
+   <tbody>
+    <tr><th scope="row">“Update books”</th><td>New material is found, filed and added</td></tr>
+    <tr><th scope="row">“When is my next exam?”</th><td>Date, form and aids, with the source</td></tr>
+    <tr><th scope="row">“Quiz me on lecture 3”</th><td>One question at a time, with feedback</td></tr>
+    <tr><th scope="row">“Plan my exam prep”</th><td>A day-by-day plan up to the exam</td></tr>
+    <tr><th scope="row">“Make the solutions shorter”</th><td>The rule is changed and remembered</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section id="install" class="install">
+ <div class="wrap">
+  <h2>Install it</h2>
+  <details open>
+   <summary>In Claude</summary>
+   <ol>
+    <li><a href="uni-bookbuilder.zip" download>Download the ZIP</a>. Do not unpack it.</li>
+    <li>In Claude, open Settings, then Capabilities, and switch on code execution and file creation.</li>
+    <li>Open <strong>Plugins</strong> in the sidebar, choose <strong>Add</strong>, then <strong>Upload plugin</strong>, and pick the ZIP. If your sidebar says Customize instead, go to Skills, press +, and choose Upload a skill.</li>
+    <li>Start a new chat and write: <strong>“Set up my study books with uni-bookbuilder.”</strong></li>
+   </ol>
+   <p>The skill installs on every Claude plan, the free one included. Working directly in a folder on your computer, or in your browser, needs a paid plan. Without one, you upload files to the chat and save what comes back.</p>
+   <p><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude’s own guide to skills</a></p>
+  </details>
+  <details>
+   <summary>In another AI tool</summary>
+   <ol>
+    <li>Download the ZIP and unpack it.</li>
+    <li>Put the <code>uni-bookbuilder</code> folder where your tool looks for skills. For Codex that is <code>.agents/skills</code>.</li>
+    <li>No skills in your tool? Put the folder inside your study folder and write: <strong>“Read uni-bookbuilder/SKILL.md and follow it.”</strong></li>
+   </ol>
+   <p>Your tool must be able to read files and run Python and Node.js. So far the skill has only been tested in Claude.</p>
+  </details>
+ </div>
+</section>
+
+<section class="desk">
+ <div class="wrap">
+  <h2>Good to know</h2>
+  <div class="facts">
+   <div><h3>You can see what the AI added</h3><p>Anything that does not come from your teacher’s files carries this label: <mark>AI-generated</mark>. AI makes mistakes, so check important facts against the slides.</p></div>
+   <div><h3>Your work stays yours</h3><p>It does not take graded tests or write hand-ins for you, and the boxes for your own notes are left to you. What you write there stays when a book is updated.</p></div>
+   <div><h3>You log in yourself</h3><p>It never asks for your password, and it asks before it replaces or deletes your files.</p></div>
+   <div><h3>Keep the books to yourself</h3><p>They are built from your teachers’ material. Share the link to this page with classmates, not the finished books, unless your teacher says it is fine.</p></div>
+   <div><h3>The first round takes the most</h3><p>A full semester uses a lot of your AI limit. Start with one course.</p></div>
+   <div><h3>Follow your school’s AI rules</h3><p>Check whether you may bring AI-made notes to an exam before you rely on them.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><p>Free for your own studies. Do not sell it or pass on copies; share the link to this page instead. <a href="https://github.com/Neural-Netchill/uni-bookbuilder/blob/main/LICENSE">Read the licence</a>. <a href="https://github.com/Neural-Netchill/uni-bookbuilder">See the files on GitHub</a> or <a href="https://github.com/Neural-Netchill/uni-bookbuilder/issues">report a problem</a>. Not connected to Anthropic, SDU or itslearning.</p></div></footer>
+</body>
+</html>
