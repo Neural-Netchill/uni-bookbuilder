@@ -1,5 +1,8 @@
 # Changes
 
+## 1.3.1 (December 2026)
+- Building a book and checking a lesson also work in apps where the AI may write files but not delete them.
+
 ## 1.3.0 (December 2026)
 - Your personal teacher: it studies the old exams, makes a plan, teaches one part at a time, and brings back your mistakes until they work.
 - Interactive lessons: films with a voice, sliders, guided exam questions with instant checks, a timed test and an error sheet. One file that opens in any browser, also offline. [Try the example](https://neural-netchill.github.io/uni-bookbuilder/lesson/).

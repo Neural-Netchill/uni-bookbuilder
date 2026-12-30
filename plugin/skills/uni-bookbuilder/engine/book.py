@@ -6,7 +6,7 @@
   coverage DATA lec3 SLIDES.pdf          slides that lec3.js never mentions, with their first words
   pages DATA/out/file.pdf FIRST LAST     contact sheet of rendered pages -> DATA/out/pages.png
 """
-import shutil, subprocess, sys, os
+import shutil, subprocess, sys, os, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 def die(m): sys.exit('STOPPED: ' + m)
@@ -52,7 +52,9 @@ def build(data, what):
         name = 'Exam Info' if what == 'info' else run_quiet(['node', '-p', f'require({str(data / "config.js")!r}).{what.upper()}_NAME || "{what.title()} Book"'.replace("\\\\", "/")], env)
     else: die('build what? main, slim, info or a module file')
     dst = out / f'{course} {name}.docx'
-    run([sys.executable, HERE / 'post.py', data / raw, dst]); (data / raw).unlink()
+    run([sys.executable, HERE / 'post.py', data / raw, dst]); 
+    try: (data / raw).unlink()
+    except OSError: pass   # some AI apps may not delete files; the next build overwrites it
     r = subprocess.run([sys.executable, str(HERE / 'check.py'), str(dst)], capture_output=True, text=True, encoding='utf-8'); print(r.stdout.strip())
     if r.returncode: die('fix the links or markup listed above, then build again')
     s = soffice()
@@ -113,8 +115,7 @@ def run_quiet(cmd, env):
     if r.returncode: die(r.stderr.strip()[-800:])
     return r.stdout.strip()
 def pages(pdf, a, b):
-    pdf = Path(pdf); tmp = pdf.parent / '_pages'; tmp.mkdir(exist_ok=True)
-    for f in tmp.glob('p-*.png'): f.unlink()
+    pdf = Path(pdf); tmp = Path(tempfile.mkdtemp())
     run(['pdftoppm', '-r', '60', '-f', a, '-l', b, '-png', pdf, tmp / 'p'])
     run([sys.executable, HERE / 'sheet.py', pdf.parent / 'pages.png', *sorted(tmp.glob('p-*.png'))]); shutil.rmtree(tmp, ignore_errors=True)
     print('look at', pdf.parent / 'pages.png')

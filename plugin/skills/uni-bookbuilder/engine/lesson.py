@@ -77,11 +77,11 @@ def pack(d, quiet=False):
 def check(d):
     d = lesson_dir(d); r = node(ENG / 'validate.js', d); print(r.stdout.strip() or r.stderr[-1500:])
     if r.returncode: sys.exit(1)
-    dst = pack(d); pics = d.parent / 'out' / f'{d.name}-pages'; shutil.rmtree(pics, ignore_errors=True); pics.mkdir()
+    dst = pack(d); pics = d.parent / 'out' / f'{d.name}-pages'; shutil.rmtree(pics, ignore_errors=True); pics.mkdir(exist_ok=True)
     runs = [subprocess.Popen(['node', str(ENG / 'walk.js'), m, str(dst), str(pics)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', env=node_env()) for m in 'ab']
     codes = []
     for p in runs: o = p.communicate()[0]; codes.append(p.returncode); (len(codes) == 1 or p.returncode != 3) and print(o.strip())
-    if 3 in codes: pics.rmdir() if not any(pics.iterdir()) else None
+    if 3 in codes: shutil.rmtree(pics, ignore_errors=True)   # some AI apps may not delete files: never stop on that
     else: print('pictures of every page:', pics)
     if any(c not in (0, 3) for c in codes): sys.exit(1)
 
