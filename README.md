@@ -52,16 +52,13 @@ The tool must be able to read files and run Python and Node.js. So far the skill
 
 | Say | You get |
 |---|---|
-| "update books" (or your own phrase) | New material found, filed and added |
-| "when is my next exam?" | Dates, form and aids, with the source |
-| "quiz me on lecture 3" | Questions one at a time, with feedback |
-| "plan my exam prep" | What the exam asks most, and a day-by-day plan |
-| "make my first lesson" | An interactive lesson for the first part |
-| "I finished lesson 1" | Your mistakes are read, and the next lesson repeats them |
-| "what should I do today?" | Today's step from your plan |
+| "update books" | New material found, filed and added |
+| "what should I do today?" | The next step: a plan, a lesson, a quiz or a repeat |
 | "here is an old exam" | It is filed, added to the plan and used for practice |
-| "sort my old folder" | Files you already have, put in order after your yes |
-| "make the solutions shorter" | The rule is changed and remembered |
+| "explain ..." or "quiz me on ..." | A simple version with an example, or questions one at a time |
+| "change ..." | Shorter solutions, another look, a new course: done and remembered |
+
+Or just say what you want in your own words.
 
 What you write in the own-notes boxes stays when a book is updated.
 

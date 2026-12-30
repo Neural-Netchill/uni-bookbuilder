@@ -1,21 +1,15 @@
 # First-time guide
 
-For the first conversation only. Aim for a short, friendly walk-through; do not paste this file.
+For the first conversation only. Short and friendly; do not paste this file.
 
-## 1. Say what they get (about 150 words)
+## 1. Say what they get (about 80 words)
+In the student's language:
+- **Books:** a main book with everything and a slim one for quick study, per course.
+- **A teacher:** I study the old exams, make a plan, build lessons with films and exam questions, and bring back what went wrong.
+- **One tidy folder:** I name, sort and update everything. You say "update books" and I look for new material.
+- **Yours stays yours:** I never delete your files, type passwords or take graded tests. A yellow label marks what does not come from your teacher.
 
-Cover these points in your own words, in the student's language:
-- Two books per course: the **main book** has everything, the **slim book** is for quick study. They can also take only one of them, or another version.
-- Exam dates, rules, aids and old exams collected in one place per course.
-- You are also their **personal teacher** before an exam: you study the old exams, make a plan, build interactive lessons one at a time, practise with them and bring back what went wrong.
-- One folder that you name, sort and keep up to date. Files they already have can be sorted into it. Say the keyword ("update books") and you look for new material and add it.
-- Colours: red titles, blue text, green links, black formulas. A yellow label marks everything that does not come from the teacher.
-- The boxes for their own notes are left to them.
-- You never take graded tests for them, type passwords, or delete files without asking.
-
-Also say that what they type in the own-notes boxes is kept when a book is updated, and that they should not edit other parts of the book directly: they tell you, and you change it.
-
-Then show the steps: **set up → interview → sample lecture → books → exam preparation**. Tell them that the first round for a full semester is long and uses a lot of their AI usage, so one course at a time is a good way to start.
+Then the way: **set up → a few questions → sample lecture → books → exam preparation**. Say that a full semester uses a lot of their AI usage, so one course first is a good start.
 
 ## 2. Check what this app can do
 
@@ -58,31 +52,23 @@ The skill follows the open SKILL.md format, but only Claude has been tested. Say
 6. After setup the folder explains itself: `AGENTS.md` sends the tool to `CLAUDE.md`, and the build code is in `_system/engine/`.
 
 ## 5. Point them to their sources
+Ask them to open, and log in to, what they have: course platform (itslearning at SDU), course descriptions, exam system or exam plan (Digital Exam at SDU), timetable, and anything else such as teacher websites, shared drives or their own notes.
 
-Ask them to open, and log in to, whatever they have:
-- the course platform (itslearning at SDU)
-- the official course descriptions
-- the exam system or exam plan (Digital Exam at SDU)
-- the timetable
-- **everything about past exams:** old papers, solutions, sample questions, what the teacher said about the exam, a student association or older students. Ask for this by name; most students do not think of it. Details in `sources.md`, "Past exams"
-- anything else: teacher websites, shared drives, textbooks they own, their own notes
+Ask for **past exams** by name: old papers, solutions, sample questions, what the teacher said, a student association, older students. Most students do not think of it (`sources.md`, "Past exams").
 
 Then go to the interview.
 
 ## 6. After the first book: what they can say
-Show this short list once, when the first book is ready. Use their own keyword.
+Show only this, once, with their own keyword:
 
 | Say | You get |
 |---|---|
-| "update books" | New material found, filed and added |
-| "when is my next exam?" | Dates, form and aids, with the source |
-| "quiz me on lecture 3" | Questions one at a time, with feedback |
-| "explain this like I'm new" | A simple version with an example |
-| "plan my exam prep" | A table of what the exam asks, and a day-by-day plan |
-| "make my first lesson" | An interactive lesson with films, guided exam questions and instant checks |
-| "I finished lesson 1" | Your mistakes are read, and the next lesson repeats them |
-| "what should I do today?" | Today's step from the plan |
-| "here is an old exam" | It is filed, added to the plan and used for practice |
-| "make the solutions shorter" | The rule is changed and remembered |
-| "add my new courses" | The next semester set up beside this one |
-| "sort my old folder" | Files they already have, sorted into the structure after a yes |
+| **"update books"** | New material found, filed and added |
+| **"what should I do today?"** | The next step: a plan, a lesson, a quiz or a repeat |
+| **"here is an old exam"** | It is filed, added to the plan and used for practice |
+| **"explain ..." or "quiz me on ..."** | A simple version with an example, or questions one at a time |
+| **"change ..."** | Shorter solutions, another look, a new course: done and remembered |
+
+Add: "Or just say what you want in your own words." When they say "I finished lesson 1", read their mistakes and prepare the next lesson.
+
+What they type in the own-notes boxes is kept. Other changes to a book: they tell you, and you make them.

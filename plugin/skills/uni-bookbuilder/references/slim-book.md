@@ -1,6 +1,6 @@
 # The slim book
 
-The quick-study book: `<Course> Slim Book.docx` plus a PDF. For someone who has a week, not a semester. Someone who never opened the main book must be able to follow it.
+The quick-study book: `<Course> Slim Book.docx`. For someone who has a week, not a semester. Someone who never opened the main book must be able to follow it.
 
 `writing.md` applies here too. Write the slim book from the main book **and** the course files: check each number, definition and source against the original, so that a mistake in the main book is not copied.
 

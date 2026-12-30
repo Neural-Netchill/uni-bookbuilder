@@ -26,7 +26,7 @@ It lists every file with size, date and duplicates in `_system/reorganize/plan.c
 For every row: `action` (`move` or `leave`; `?` = not decided), `new` (full path inside the study folder, with the names from `folder.md`), `date` (when the lecture was held, YYYY-MM-DD) and a short `note` if something is unclear.
 - Find out what a file is from its name, its folder and, if needed, its first page. Take lecture numbers and dates from the course plan, not from the file date.
 - **Not sure? Ask,** grouped into a few choices ("these 6 files look like Statistics: right?"), never file by file. Still unclear: `leave`.
-- **Duplicates:** keep both unless the student decides. A spare copy can go to `_system/archive/`. You never delete it.
+- **Duplicates and earlier versions:** propose the newest one for the course folder and `_system/archive/Earlier versions/` for the others. You never delete one.
 - Private or unrelated files: `leave`. Do not open them.
 - Finished courses: their own semester folder, the same structure. Books are only made if the student wants them.
 - Summaries or books they made before: `Extra material`, with their own name.

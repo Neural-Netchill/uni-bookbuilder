@@ -3,10 +3,10 @@
 Starts with the student's keyword (default "update books"), or anything that means the same.
 
 1. **Read** CLAUDE.md, STATUS.md and INDEX.md. Run `folder.py check`: it lists files added by hand, missing files and books edited since the last delivery. "Own notes added" is fine.
-   - **Newer skill?** `check` prints the engine version. If the skill's `engine/VERSION` is higher, run the skill's own `folder.py init` on the study folder: it replaces only the engine. Run `add-course` again for each active course to get new subfolders, then say in one line what is new. If the student never chose about exam preparation or old exams, ask those two questions from `interview.md` now.
+   - **Newer skill?** `check` prints the engine version. If the skill's `engine/VERSION` is higher, run the skill's own `folder.py init` on the study folder: it replaces only the engine. A folder from before 1.4: offer the tidy-up in `folder.md`. Then say in one line what is new. If the student never chose about exam preparation or old exams, ask those two questions from `interview.md` now.
 2. **Look for new material** (`sources.md`): only what appeared after the last check, for every active course. Include exam info, moved lectures, deadlines and old exams or sample questions.
 3. **Look for new courses or a new semester** in the course list. Found one: ask whether to add it (below).
-4. **File** everything new and register it.
+4. **File** everything new and register it. A newer version of a file you have: `folder.py retire` the earlier one, so that every file is there once (`folder.md`).
 5. **Show or go on**, as chosen in CLAUDE.md:
    - *Show first:* a table with course, new material, planned change to the books, and open questions as choices. Wait for one OK.
    - *Do everything:* continue, and ask only what truly needs an answer.

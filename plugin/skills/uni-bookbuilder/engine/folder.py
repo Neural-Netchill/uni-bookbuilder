@@ -2,10 +2,11 @@
 """folder.py: looks after the study folder. Standard library only, so it runs anywhere Python 3.8+ exists.
 
   init        ROOT                                       create the top level (guide files, General info, _system)
-  add-course  ROOT "S1 Autumn 2026" "Course name"        create a course with its subfolders and book data folder (run again: adds only what is missing)
+  add-course  ROOT "S1 Autumn 2026" "Course name"        create a course and its book data folder (subfolders appear with their first file)
   file        ROOT SRC "S1 Autumn 2026/Course/Lectures" --no 04a --date 2026-09-25 --source "itslearning, Resources"
   used        ROOT "path of a filed file" "Main Book, lecture 4"
   deliver     ROOT NEWFILE "S1 Autumn 2026/Course/Course Main Book.docx"
+  retire      ROOT "path of the earlier version" --newer "name of the newer file"   move it to _system/archive/Earlier versions
   index       ROOT                                       rebuild INDEX.md and report anything unregistered or missing
   check       ROOT                                       same report plus: was a book edited by hand since delivery?
 
@@ -83,7 +84,7 @@ def cmd_init(a):
 def cmd_add_course(a):
     root = root_of(a.root); need_system(root)
     sem, course = clean(a.semester), clean(a.course)
-    for s in SUBS: (root / sem / course / s).mkdir(parents=True, exist_ok=True)
+    (root / sem / course).mkdir(parents=True, exist_ok=True)      # subfolders appear with their first file: no empty folders
     data = root / '_system' / 'books' / f'{sem} - {course}'
     (data / 'img').mkdir(parents=True, exist_ok=True); (data / 'notes').mkdir(exist_ok=True)
     ex = Path(__file__).resolve().parent / 'starter'
@@ -104,11 +105,17 @@ def target_name(no, date, title):
     d = datetime.date.fromisoformat(date)
     return f'{no}_({d.day:02d} {MONTHS[d.month-1]}) {title}'
 
+def make_sub(root, d):
+    """Create a standard subfolder of an existing course; anything else must exist, so that a typing mistake makes no new folder."""
+    p = rel(root, d).split('/')
+    if len(p) > 2 and '/'.join(p[2:]) in SUBS and (root / p[0] / p[1]).is_dir(): d.mkdir(parents=True, exist_ok=True)
+
 def cmd_file(a):
     root = root_of(a.root); need_system(root)
     src = Path(a.src).expanduser().resolve()
     if not src.is_file(): die(f'file not found: {src}')
     dest = inside(root, a.dest)
+    make_sub(root, dest)
     if not dest.is_dir(): die(f'destination folder does not exist: {a.dest}')
     title = clean(a.title + src.suffix if a.title else src.name)
     out = dest / (title if a.keep_name else target_name(a.no or '', a.date, title))
@@ -136,10 +143,29 @@ def cmd_used(a):
     if a.where not in old: old.append(a.where)
     reg[p]['used_in'] = '; '.join(old); write_reg(root, reg); print('noted:', p, '->', reg[p]['used_in'])
 
+def cmd_retire(a):
+    """One version of every file in the course folders; the earlier one is moved, never deleted."""
+    root = root_of(a.root); need_system(root); src = inside(root, a.path); key = rel(root, src)
+    if not src.is_file(): die(f'no such file: {key}')
+    if key.startswith('_system/'): die('this file is already out of the way')
+    if key in TOP: die(f'{key} is a guide file')
+    base = root / '_system' / 'archive' / 'Earlier versions'; out = base / key; n = 2
+    while out.exists(): out = base / Path(key).with_name(f'{Path(key).stem} ({n}){src.suffix}'); n += 1
+    out.parent.mkdir(parents=True, exist_ok=True); h = md5(src)
+    try: os.rename(src, out)
+    except PermissionError: die('the file is open in another program (usually Word). Ask the student to close it, then try again')
+    if md5(out) != h: die('the moved file does not match the original')
+    reg, books = read_reg(root), read_books(root); reg.pop(key, None); books.pop(key, None); write_reg(root, reg); write_books(root, books)
+    lst = base / 'README.md'
+    if not lst.exists(): lst.write_text('# Earlier versions\n\nOnly the newest version of a file stays in the course folders. Nothing was deleted; the books may still cite these by name.\n\n| Earlier version | Newer one | Moved |\n|---|---|---|\n', encoding='utf-8')
+    with lst.open('a', encoding='utf-8') as f: f.write(f'| {esc(rel(base, out))} | {esc(a.newer)} | {today()} |\n')
+    print('moved:', key, '->', rel(root, out))
+
 def cmd_deliver(a):
     root = root_of(a.root); need_system(root)
     new = Path(a.new).expanduser().resolve(); out = inside(root, a.dest)
     if not new.is_file(): die(f'new file not found: {new}')
+    make_sub(root, out.parent)
     if not out.parent.is_dir(): die(f'folder does not exist: {rel(root, out.parent)}')
     books = read_books(root); key = rel(root, out)
     # Word keeps a small '~$' file next to an open document (the first letters may be dropped).
@@ -207,10 +233,10 @@ def cmd_index(a):
     root = root_of(a.root); need_system(root)
     idx = root / 'INDEX.md'
     if idx.exists() and 'folder.py index' not in idx.read_text(encoding='utf-8', errors='replace'): die("INDEX.md is the student's own file. Ask where it may go (another name or folder), then run this again")
-    reg, books, files, new, gone = report(root)
+    reg, books, files, new, gone = report(root); known = set(reg) | set(books)
     out = ['# INDEX: where everything is', '', 'Made by `_system/engine/folder.py index`. Do not edit by hand; run it again after any change.',
            '', 'Rules and choices: [CLAUDE.md](CLAUDE.md) · What is done and open: [STATUS.md](STATUS.md)', '',
-           f'Updated {today()} · {len(files)} files', '']
+           f'Updated {today()} · {len(files)} files. After the dot: where the file is used. Source and date of each file: `_system/register.csv`.', '']
     groups = {}
     for f in files: groups.setdefault('/'.join(f.split('/')[:-1]) or '(top level)', []).append(f)
     course = None
@@ -218,11 +244,9 @@ def cmd_index(a):
         parts = g.split('/'); head = '/'.join(parts[:2])
         if head != course: out += [f'## {" · ".join(parts[:2])}', '']; course = head
         if len(parts) > 2: out += [f'### {"/".join(parts[2:])}', '']
-        out += ['| File | Lecture date | Source | Added | Used in |', '|---|---|---|---|---|']
         for f in groups[g]:
-            r = reg.get(f, {}); b = books.get(f)
-            src = r.get('source') or ('built by the book engine' if b else 'not registered')
-            out.append(f'| [{esc(f.split("/")[-1])}]({href(f)}) | {r.get("date") or "–"} | {esc(src)} | {(b or {}).get("delivered") or r.get("added") or "–"} | {esc(r.get("used_in")) or "–"} |')
+            r = reg.get(f, {}); used = esc(r.get('used_in'))
+            out.append(f'- [{f.split("/")[-1]}]({href(f)})' + (f' · {used}' if used else '') + ('' if f in known else ' · **not registered**'))
         out.append('')
     if new: out += ['## Not registered yet', '', 'Files someone added by hand. Ask where they belong, or register them during the next update.', ''] + [f'- {f}' for f in new] + ['']
     if gone: out += ['## Registered but missing', ''] + [f'- {f}' for f in gone] + ['']
@@ -254,6 +278,7 @@ def main():
         for x in args: p.add_argument(x)
         return p
     add('init', cmd_init, 'root'); add('add-course', cmd_add_course, 'root', 'semester', 'course')
+    add('retire', cmd_retire, 'root', 'path').add_argument('--newer', required=True)
     f = add('file', cmd_file, 'root', 'src', 'dest')
     for o in ['--no', '--date', '--source', '--title', '--note']: f.add_argument(o)
     f.add_argument('--keep-name', action='store_true', help='no number or date in the name (General info, special folders)')

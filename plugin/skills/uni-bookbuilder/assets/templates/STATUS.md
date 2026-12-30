@@ -1,33 +1,22 @@
 # STATUS: what is done and what is open
 
-Rules: [CLAUDE.md](CLAUDE.md) · Files: [INDEX.md](INDEX.md)
+Rules: [CLAUDE.md](CLAUDE.md) · Files: [INDEX.md](INDEX.md) · Older entries: `_system/log.md`
 
-## Now
-**Next step:** {{what the next session should do first}}
+**Next step:** {{what the student or the next session should do first}}
 
-| Course | Main book | Slim book | Exam info | Sources last checked |
-|---|---|---|---|---|
-| {{Course}} | {{lectures 1–3}} | {{themes 1–2}} | {{complete / missing: date}} | {{date, time}} |
+| Course | Books and aid | Exam | Old exams | Lessons | Last checked |
+|---|---|---|---|---|---|
+| {{Course}} | {{main: lectures 1–3; slim: themes 1–2; aid: none}} | {{date, form, source}} | {{2022, 2023 with solutions}} | {{1 done, 2 ready, 3 to build}} | {{date, time}} |
 
-## Exams and deadlines
-| Date | What | Course | Source |
-|---|---|---|---|
-| {{date}} | {{what}} | {{course}} | {{source}} |
-
-## Exam preparation
-Details, levels and mistakes: the plan in each course's `Exam` folder.
-| Course | Exam | Old exams found | Lessons | Next step |
-|---|---|---|---|---|
-| {{Course}} | {{date}} | {{2022, 2023 with solutions}} | {{1 done, 2 ready, 3 to build}} | {{what}} |
-
-## Weak topics
-Only with the student's OK. For courses without an exam plan yet.
-- none yet
+## Other deadlines
+- {{date, what, course, or: none}}
 
 ## Open questions for the student
 - {{none}}
 
-## Log
-| Date | What happened |
-|---|---|
-| {{date}} | Folder set up |
+## Weak topics
+Only with the student's OK, for courses without an exam plan.
+- none yet
+
+## Log (last five)
+- {{date}}: folder set up

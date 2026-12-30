@@ -1,5 +1,12 @@
 # Changes
 
+## 1.4.0 (December 2026)
+- Simpler to start: four questions, then a sample lecture. "Choose everything" is still there.
+- Simpler to use: five sentences to remember, such as "what should I do today?".
+- A more compact folder: the exam aid or cheat sheet stands beside the main and slim books, every document is there once (books in Word, aids in PDF), and there are no empty folders.
+- Shorter status and index files.
+- One version of every file in your course folders: earlier ones move to an archive, and nothing is deleted.
+
 ## 1.3.1 (December 2026)
 - Building a book and checking a lesson also work in apps where the AI may write files but not delete them.
 

@@ -58,7 +58,7 @@ The build stops on dead links, double anchors, leftover marks and facts still ma
 ```
 python _system/engine/folder.py deliver . "<built file>" "S1 Autumn 2026/<Course>/<Course> Main Book.docx"
 ```
-Exam info goes to `<Course>/Exam/<Course> Exam Info.docx`. Deliver the slim book as .docx and .pdf.
+Exam info goes to `<Course>/Exam/<Course> Exam Info.docx`. Books are delivered in Word; aids, cheat sheets and practice exams in PDF, one file each. The other format stays in the course's `out` folder, for when the student asks.
 The command keeps the last three versions, compares checksums, and stops if the book is open in Word.
 - **Own notes are safe:** what the student wrote in the dashed boxes is copied into the new version. It stops, without saving, if a box holds a picture or table, or if its lecture no longer exists; then ask.
 - **Other edits** (text, highlights, comments) also stop it. Ask whether to carry the changes into the modules or save the new version under another name.

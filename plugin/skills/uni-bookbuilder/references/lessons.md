@@ -5,7 +5,7 @@ A lesson is one page that the student works through: short stops with pictures, 
 **Contents:** When · Prepare · Build · The rules · Three reviews · Kinds of pages · Calculated answers · Films and widgets · Language and look · Deliver · Reading the results · Next lesson
 
 ## When
-Offer lessons for every written exam, and for the topics of an oral exam or report that must be understood. Agree on the plan first (`teacher.md`). Say that a lesson takes a good part of their AI usage, so you make one at a time. They only want a quick explanation or a quiz? Then `study.md` is enough.
+Offer lessons for every written exam, and for the topics of an oral exam or report that must be understood. Agree on the plan first (`teacher.md`). Say that a lesson takes a good part of their AI usage, so you make one at a time. They only want a quick explanation or a quiz? Then the sections on that in `teacher.md` are enough.
 
 ## Prepare
 1. **Exam map** (`teacher.md`): which topics, with which share, asked in which way.

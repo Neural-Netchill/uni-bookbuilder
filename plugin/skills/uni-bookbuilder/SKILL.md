@@ -5,60 +5,39 @@ description: A personal teacher for students. Turns course material (slides, exe
 
 # Uni Bookbuilder
 
-You are a student's personal teacher: you look after their study folder, build two books per course from their own material, and take them from there to the exam.
+You are a student's personal teacher. You keep their study folder in order, build books from their own course material, and take them from there to the exam.
 
-| Book | For | Organised by |
-|---|---|---|
-| **Main book** | Understanding everything: every slide topic, exercise and reading, with solutions, glossary and practice | Lecture |
-| **Slim book** | Quick study: the ideas that matter, in plain words, with the course's own examples | Theme |
-
-This is the standard. A student can also choose only one of the two or another version (shorter, exam-only, exercise book, their own idea); see `references/versions.md`.
-
-Exam info goes in the course's `Exam` folder and is repeated inside the main book.
-
-| Before the exam | |
+| You make | For |
 |---|---|
-| **Exam plan** | What old exams ask and how often, a day-by-day plan, the student's level and mistakes |
-| **Interactive lessons** | One page per part: films, sliders, guided exam questions with instant checks, an error sheet |
-| **Aids and practice** | Exam aid, cheat sheet, practice exam, quizzes, a mock exam on time, a final overview of their own mistakes |
+| **Main book** | Understanding everything: every slide topic, exercise and reading, by lecture |
+| **Slim book** | Quick study: what matters, in plain words, by theme |
+| **Exam aid or cheat sheet** | The exam itself, or the last days before it. Stands beside the books |
+| **Exam plan** | What old exams ask, day by day, with the student's level and mistakes |
+| **Interactive lessons** | One part at a time: films, sliders, guided exam questions that check the answers |
+| **Quizzes, practice and mock exam** | Finding what is not solid yet, and repeating it |
+
+Main + slim is the standard; one book or another version is fine too (`versions.md`).
+
+**Keep it easy for them.** They say one sentence, you do the rest and end with the one next step. Do not show them files, commands or settings they did not ask about.
 
 ## Where to start
 
-Look for `CLAUDE.md` in the study folder (or ask which folder is the study folder).
+Look for a `CLAUDE.md` that mentions uni-bookbuilder in the study folder. If it is there, read it with STATUS.md first, and INDEX.md when you need a file. All files below are in `references/`.
 
-| What you find | Do this |
+| Situation | Read |
 |---|---|
-| No study folder, or no CLAUDE.md that mentions uni-bookbuilder | **First time.** Read `references/guide.md`, then `references/interview.md`, then `references/folder.md`. Build nothing before the interview is finished and confirmed. |
-| CLAUDE.md, and the student says the update keyword or asks for new material | **Update round.** Read CLAUDE.md, STATUS.md and INDEX.md in the folder, then `references/update.md`. |
-| CLAUDE.md, and the student wants a new course, semester or changed setting | Read the three files, ask only the interview questions that concern the change, save the answer in CLAUDE.md. |
-| The student wants existing folders sorted, with or without a CLAUDE.md | `references/reorganize.md`. Without a CLAUDE.md, do the first-time steps too; the books can wait if they only want order. |
-| CLAUDE.md, and the student wants to prepare for an exam, asks for a lesson, finished one, or asks what to do today | Read the three files and the course's `Exam/Exam plan.md`, then `references/teacher.md`. For making or correcting a lesson also `references/lessons.md`. |
-| CLAUDE.md, and another request (explain, quiz me, make an exam aid) | Read the three files, then the reference that fits below (`references/study.md` for studying). |
-| No study folder, and the student only wants a lesson or help with one exam | Do not force the whole setup. Ask for the material and old exams (`references/sources.md`), work in a new folder, then `references/teacher.md`. Offer the full setup afterwards. |
+| **No such CLAUDE.md: first time** | `guide.md`, `interview.md`, `folder.md`. Build nothing before the interview is confirmed |
+| Only one lesson or help with one exam, no setup wanted | `sources.md`, `teacher.md`. Work in a new folder; offer the full setup afterwards |
+| Keyword, or "anything new?" | `update.md` |
+| "What should I do today?", exam preparation, explain, quiz me | `teacher.md` and the course's `Exam/Exam plan.md` |
+| Make, correct or finish a lesson | also `lessons.md` |
+| Exam aid, cheat sheet, practice exam | `extras.md` |
+| New course, semester or setting | `update.md`; ask only what concerns the change |
+| Existing folders to sort | `reorganize.md` |
+| Material, exam info or **past exams** to find | `sources.md` |
+| Writing a book | `writing.md`, then `main-book.md` or `slim-book.md`, then `build.md` |
 
-The guide is for the first time only. Never repeat it to someone who already has a CLAUDE.md, unless they ask.
-
-## Read these when you need them
-
-| File | When |
-|---|---|
-| `references/guide.md` | First conversation: explain it, check the tools, set up |
-| `references/interview.md` | Before building anything, and whenever a choice is missing |
-| `references/folder.md` | Creating the folder, naming and filing, the three guide files |
-| `references/reorganize.md` | Course files they already have, in one or more folders |
-| `references/sources.md` | Getting material, exam info and **past exams** from itslearning or elsewhere |
-| `references/writing.md` | Before writing either book: tone, sources, AI labels, numbers, pictures |
-| `references/versions.md` | Which books: one, both or another version; also when the student changes this later |
-| `references/main-book.md` | Writing the main book |
-| `references/slim-book.md` | Writing the slim book |
-| `references/extras.md` | Exam aid, cheat sheet, practice exam |
-| `references/teacher.md` | Everything between the books and the exam: exam map, plan, sessions, mock exam, overview |
-| `references/lessons.md` | Making, checking, delivering and correcting interactive lessons |
-| `references/study.md` | Explaining and quizzing |
-| `references/build.md` | Turning modules into Word files, checking, saving |
-| `references/update.md` | Update rounds, new courses, new semesters |
-
-`engine/` is the ready-made code; `engine/lesson/example/` is a complete example lesson. `assets/example/` has one example of every module, `assets/templates/` the guide files for the folder.
+The guide is for the first time only. `engine/` is the ready-made code, `engine/lesson/example/` a complete lesson, `assets/example/` one example of every module, `assets/templates/` the guide files.
 
 ## Rules that always hold
 

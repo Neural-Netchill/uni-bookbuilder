@@ -12,10 +12,16 @@ Finish this before building. The defaults are a tested standard, so a student in
 ## First: quick or full?
 | Choice | What happens |
 |---|---|
-| **Quick start** (recommended) | Only round 1 (with old exams), "Which books?" and "Language". Everything else gets the standard setting. They can change it after the sample lecture |
-| **Choose everything** | All rounds below |
+| **Quick start** (recommended) | One round of four questions, below. Everything else gets the standard setting, and they can change it after the sample lecture |
+| **Choose everything** | Rounds 1 to 3 |
 
-Quick start still ends with the table of choices, so that nobody is surprised by a setting they never saw.
+**Quick start:**
+1. **Courses:** start with one (recommended) / all of this semester's / pick some. School and semester: say what you found.
+2. **Files they have:** none, use the course page / copy them in, sorted (originals stay) / reorganize that folder itself.
+3. **Old exams** (more than one answer): I have files / on the course page or exam system / older students or an association / please look.
+4. **Language:** English with the course's terms / the course's language / another one.
+
+Confirm folder name, sources and downloads in one line instead of asking. Quick start still ends with the table of choices, so that nobody is surprised by a setting they never saw.
 
 ## Round 1: what and where
 1. **School and semester.** Options from what you know, e.g. "SDU, S1 Autumn 2026".

@@ -11,7 +11,7 @@ Offer them when they fit; do not make them unasked. First settle the exam info: 
 | Multiple choice | Lessons with a timed test, practice exam with explanations, cheat sheet |
 | Oral or project report | Question cards with answer outlines, report checklist, lessons for the difficult topics |
 
-All use one module each (see `assets/example/practice.js`) and are saved in the course's `Exam` folder. Build: `book.py build <data> practice.js`.
+All use one module each (see `assets/example/practice.js`) and are saved like this: the **exam aid or cheat sheet beside the main and slim books**, in the course folder; everything else in the course's `Exam` folder. One file per aid: a new version takes the same name. Build: `book.py build <data> practice.js`.
 
 ## Exam aid
 For someone who may look things up during the exam, under time pressure. In this order, tested with students who felt lost before:
