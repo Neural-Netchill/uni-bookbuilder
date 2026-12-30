@@ -21,6 +21,7 @@ If the folder has no working engine, run `init` again from the skill: it updates
 | `theme1.js` ..., `slim_map.js` | Slim book |
 | `config.js`: `BOOKS`, `MAIN_NAME`, `SLIM_NAME` | Which books and versions this course has (`versions.md`) |
 | `practice.js`, `aid.js` ... | Extras |
+| `lesson-1/`, `lesson-2/` ... | Interactive lessons, built with `lesson.py` (`lessons.md`) |
 
 Text marks: `**bold**`, `[text](#anchor)`, `[text](https://...)`, `⟪AI⟫` label, `⟦x⟧` black formula text.
 Blocks: `P B N H1 H2 H3 T Box Manual calc Img TAccounts ExNote Rule Ex Sub gap back`; the comments in `blib.js` explain each.

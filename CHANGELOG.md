@@ -1,5 +1,13 @@
 # Changes
 
+## 1.3.0 (December 2026)
+- Your personal teacher: it studies the old exams, makes a plan, teaches one part at a time, and brings back your mistakes until they work.
+- Interactive lessons: films with a voice, sliders, guided exam questions with instant checks, a timed test and an error sheet. One file that opens in any browser, also offline. [Try the example](https://neural-netchill.github.io/uni-bookbuilder/lesson/).
+- Every sum in a lesson is recomputed before you get it.
+- It now asks you for past exams, and tells you where to look for them.
+- A better exam aid: all definitions and formulas first, then the topics in depth, with a finder and an index.
+- Folders made with an older version are updated the next time you say your keyword.
+
 ## 1.2.0 (December 2026)
 - Sorts folders you already have: full old-to-new list first, then a backup, the move, and an undo.
 - Installs from a link in Claude, so there is no ZIP to download.

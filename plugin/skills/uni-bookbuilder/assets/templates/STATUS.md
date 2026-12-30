@@ -14,8 +14,14 @@ Rules: [CLAUDE.md](CLAUDE.md) · Files: [INDEX.md](INDEX.md)
 |---|---|---|---|
 | {{date}} | {{what}} | {{course}} | {{source}} |
 
+## Exam preparation
+Details, levels and mistakes: the plan in each course's `Exam` folder.
+| Course | Exam | Old exams found | Lessons | Next step |
+|---|---|---|---|---|
+| {{Course}} | {{date}} | {{2022, 2023 with solutions}} | {{1 done, 2 ready, 3 to build}} | {{what}} |
+
 ## Weak topics
-Only with the student's OK. Used for quizzes and exam plans.
+Only with the student's OK. For courses without an exam plan yet.
 - none yet
 
 ## Open questions for the student

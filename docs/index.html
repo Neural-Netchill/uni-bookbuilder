@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uni Bookbuilder: two study books per course</title>
-<meta name="description" content="A free AI skill that turns your course material into a complete main book and a slim quick-study book, and keeps your study folder in order.">
+<title>Uni Bookbuilder: study books and a personal teacher</title>
+<meta name="description" content="A free AI skill that turns your course material into two study books, prepares you for the exam with interactive lessons, and keeps your study folder in order.">
 <meta property="og:title" content="Uni Bookbuilder">
-<meta property="og:description" content="Turns your course material into two study books per course.">
+<meta property="og:description" content="Study books, interactive exam lessons and a plan, made from your own course material.">
 <style>
 @font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Atkinson;src:url(fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -95,10 +95,10 @@ footer p{margin:0}
 <header class="hero">
  <div class="wrap">
   <div>
-   <h1>Your course material, turned into two study books</h1>
-   <p class="lead">Uni Bookbuilder is a free skill for Claude and other AI helpers. It reads your slides, exercises and exam info, writes the books, and keeps your study folder in order.</p>
+   <h1>Two study books per course, and a teacher for the exam</h1>
+   <p class="lead">Uni Bookbuilder is a free skill for Claude and other AI helpers. It reads your slides, exercises and old exams, writes the books, prepares you for the exam, and keeps your study folder in order.</p>
    <a class="get" href="#install">Install it</a>
-   <p class="small">Free for your own studies</p>
+   <p class="small"><a href="lesson/">Try the example lesson</a>. Free for your own studies.</p>
   </div>
   <div class="books">
    <figure class="thick"><img src="img/main-book.png" width="910" height="1286" alt="A page from a main book: lecture 1 with an overview box, a table of cost types and a graph from the slides"><figcaption><strong>Main book</strong>Everything in the course, lecture by lecture</figcaption></figure>
@@ -117,7 +117,7 @@ footer p{margin:0}
     <tr><th scope="row">Use it to</th><td>Understand the course</td><td>Revise before the exam</td></tr>
     <tr><th scope="row">Sorted by</th><td>Lecture</td><td>Theme</td></tr>
     <tr><th scope="row">Contains</th><td>Every slide topic, all exercises with worked solutions, cases, glossary, formulas, practice questions</td><td>A one-minute summary per theme, key ideas in plain words, the course’s own examples, typical mistakes, a formula sheet</td></tr>
-    <tr><th scope="row">Exam info</th><td>Date, form, aids and rules, also saved in the course’s Exam folder</td><td>Exam aids and practice exams are offered when they fit your exam</td></tr>
+    <tr><th scope="row">Exam info</th><td>Date, form, aids and rules, also saved in the course’s Exam folder</td><td>Included only if you take the slim book alone</td></tr>
     <tr><th scope="row">File type</th><td>Word, with clickable links</td><td>Word and PDF</td></tr>
    </tbody>
   </table></div>
@@ -127,18 +127,32 @@ footer p{margin:0}
 </section>
 
 <section class="desk">
+ <div class="wrap two">
+  <div>
+   <h2>Then it gets you ready for the exam</h2>
+   <p><strong>It starts with the old exams.</strong> It asks you for every past paper you can get, counts which topics come up most, and makes a plan for the days you have.</p>
+   <p><strong>It teaches one part at a time.</strong> Each lesson is a page with short films, sliders and guided exam questions. It checks every step, tells you what went wrong, and has breaks built in.</p>
+   <p><strong>It remembers your mistakes.</strong> The next lesson repeats them with new numbers. At the end you take a mock exam and get a short overview of what you, not everyone, should look at once more.</p>
+   <a class="get" href="lesson/">Try the example lesson</a>
+   <p class="small">About an hour, or just click around. Everything in it is invented.</p>
+  </div>
+  <img src="img/lesson.png" width="1200" height="740" style="width:100%;height:auto;display:block" alt="Part of a lesson: the first answer, 60 minus 35, is marked right. The second answer is wrong, and the page explains that the student divided by the price instead of the contribution margin.">
+ </div>
+</section>
+
+<section>
  <div class="wrap">
   <h2>How it goes</h2>
   <ol class="steps">
    <li><h3>Set up</h3><p>The first time, it walks you through the folder, the browser and the settings, one step at a time.</p></li>
    <li><h3>Answer questions</h3><p>A short multiple-choice interview: your courses, the files you already have, how much detail you want, which extras. Your own words work too.</p></li>
    <li><h3>Check a sample</h3><p>You get one lecture first. Say what should change before it writes the rest.</p></li>
-   <li><h3>Say “update books”</h3><p>It looks for new material and adds it to the books. You can pick another phrase.</p></li>
+   <li><h3>Study with it</h3><p>Say “update books” and new material is added. When the exam comes closer, ask for your plan and your first lesson.</p></li>
   </ol>
  </div>
 </section>
 
-<section>
+<section class="desk">
  <div class="wrap two">
   <div>
    <h2>One folder, always in order</h2>
@@ -147,7 +161,7 @@ footer p{margin:0}
    <p><strong>Already have a messy folder?</strong> It can sort the files you have. You see the full old-to-new list first, nothing moves before you say yes, and you can undo it.</p>
    <p>It works for any course, semester and school. New semesters go beside the old ones.</p>
   </div>
-  <ul class="tree" style="background:var(--desk)">
+  <ul class="tree">
    <li><strong>Your school</strong>
     <ul>
      <li>CLAUDE.md <span>rules and your choices</span></li>
@@ -155,14 +169,14 @@ footer p{margin:0}
      <li>INDEX.md <span>every file and where it is used</span></li>
      <li><strong>S1 Autumn 2026</strong>
       <ul><li><strong>Your course</strong>
-       <ul><li>Main Book</li><li>Slim Book</li><li>Exam</li><li>Lectures</li><li>Exercises</li><li>Extra material</li></ul></li></ul></li>
+       <ul><li>Main Book</li><li>Slim Book</li><li>Exam <span>old exams, plan, lessons</span></li><li>Lectures</li><li>Exercises</li><li>Extra material</li></ul></li></ul></li>
      <li><strong>S2 Spring 2027</strong></li>
     </ul></li>
   </ul>
  </div>
 </section>
 
-<section class="desk">
+<section>
  <div class="wrap">
   <h2>What you can say</h2>
   <div class="scroll"><table class="say">
@@ -170,7 +184,10 @@ footer p{margin:0}
     <tr><th scope="row">“Update books”</th><td>New material is found, filed and added</td></tr>
     <tr><th scope="row">“When is my next exam?”</th><td>Date, form and aids, with the source</td></tr>
     <tr><th scope="row">“Quiz me on lecture 3”</th><td>One question at a time, with feedback</td></tr>
-    <tr><th scope="row">“Plan my exam prep”</th><td>A day-by-day plan up to the exam</td></tr>
+    <tr><th scope="row">“Plan my exam prep”</th><td>What the exam asks most, and a day-by-day plan</td></tr>
+    <tr><th scope="row">“Make my first lesson”</th><td>An interactive page with films and guided exam questions</td></tr>
+    <tr><th scope="row">“What should I do today?”</th><td>Today’s step, starting with what went wrong last time</td></tr>
+    <tr><th scope="row">“Here is an old exam”</th><td>It is filed, added to the plan and used for practice</td></tr>
     <tr><th scope="row">“Sort my old folder”</th><td>Files you already have, put in order after your yes</td></tr>
     <tr><th scope="row">“Make the solutions shorter”</th><td>The rule is changed and remembered</td></tr>
    </tbody>
@@ -178,7 +195,7 @@ footer p{margin:0}
  </div>
 </section>
 
-<section id="install" class="install">
+<section id="install" class="install desk">
  <div class="wrap">
   <h2>Install it</h2>
   <details open>
@@ -215,15 +232,15 @@ footer p{margin:0}
  </div>
 </section>
 
-<section class="desk">
+<section>
  <div class="wrap">
   <h2>Good to know</h2>
   <div class="facts">
    <div><h3>You can see what the AI added</h3><p>Anything that does not come from your teacher’s files carries this label: <mark>AI-generated</mark>. AI makes mistakes, so check important facts against the slides.</p></div>
    <div><h3>Your work stays yours</h3><p>It does not take graded tests or write hand-ins for you, and the boxes for your own notes are left to you. What you write there stays when a book is updated.</p></div>
    <div><h3>You log in yourself</h3><p>It never asks for your password, and it asks before it moves, replaces or deletes your files.</p></div>
-   <div><h3>Keep the books to yourself</h3><p>They are built from your teachers’ material. Share the link to this page with classmates, not the finished books, unless your teacher says it is fine.</p></div>
-   <div><h3>The first round takes the most</h3><p>A full semester uses a lot of your AI limit. Start with one course.</p></div>
+   <div><h3>Keep books and lessons to yourself</h3><p>They are built from your teachers’ material and old exams. Share the link to this page with classmates, not the finished files, unless your teacher says it is fine.</p></div>
+   <div><h3>The first round takes the most</h3><p>A full semester uses a lot of your AI limit, and so does a lesson. Start with one course, and one lesson at a time.</p></div>
    <div><h3>Follow your school’s AI rules</h3><p>Check whether you may bring AI-made notes to an exam before you rely on them.</p></div>
   </div>
  </div>

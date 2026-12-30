@@ -33,6 +33,8 @@ def doctor():
         ('LibreOffice', soffice(), False, 'without it: no PDF and no page check; Word can save the PDF instead'),
         ('poppler (pdftotext, pdftoppm)', shutil.which('pdftotext') and shutil.which('pdftoppm'), False, 'without it: read the PDFs with another tool')]:
         print(('OK      ' if good else 'MISSING ') + name + ('' if good else ' -> ' + fix)); ok &= bool(good) or not need
+    pw = n and subprocess.run([n, '-e', "try{require('playwright')}catch{require('playwright-core')}"], capture_output=True, env=node_env(), cwd=HERE).returncode == 0
+    print('OK      Playwright' if pw else 'MISSING Playwright -> npm install -g playwright (only to click through exam lessons automatically; without it, open them and click through)')
     try: import PIL; print('OK      Pillow')
     except ImportError: print('MISSING Pillow -> pip install pillow (pictures and contact sheets)')
     try: import matplotlib; print('OK      matplotlib')

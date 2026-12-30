@@ -1,14 +1,24 @@
 # Uni Bookbuilder
 
-**Your course material, turned into two study books per course.**
+**Two study books per course, and a personal teacher for the exam.**
 
-A free skill for Claude and other AI helpers. It reads your slides, exercises and exam info, writes the books, and keeps your study folder in order.
+A free skill for Claude and other AI helpers. It reads your slides, exercises and old exams, writes the books, prepares you for the exam with interactive lessons, and keeps your study folder in order.
 
-**[Install it](#install-it-in-claude)** · [Website](https://neural-netchill.github.io/uni-bookbuilder/)
+**[Install it](#install-it-in-claude)** · [Website](https://neural-netchill.github.io/uni-bookbuilder/) · **[Try an example lesson](https://neural-netchill.github.io/uni-bookbuilder/lesson/)**
 
 | Main book: understand the course | Slim book: revise for the exam |
 |---|---|
 | ![A page from a main book](docs/img/main-book.png) | ![The same topic in the slim book](docs/img/slim-book.png) |
+
+## Then it gets you ready for the exam
+
+1. **Old exams first.** It asks for every past paper you can get and counts what comes up most.
+2. **A plan** for the days and minutes you really have.
+3. **Interactive lessons,** one part at a time: short films, sliders, guided exam questions with instant checks. Each is one file that opens in any browser.
+4. **Your mistakes come back** in the next lesson, with new numbers.
+5. **A mock exam on time,** then a short overview of your own weak points.
+
+![Part of a lesson: one right answer, and one wrong answer with an explanation of the mistake](docs/img/lesson.png)
 
 **Already have a messy folder?** It can sort your existing files by semester, course and lecture. You see the full old-to-new list first, and nothing moves before you say yes.
 
@@ -45,7 +55,11 @@ The tool must be able to read files and run Python and Node.js. So far the skill
 | "update books" (or your own phrase) | New material found, filed and added |
 | "when is my next exam?" | Dates, form and aids, with the source |
 | "quiz me on lecture 3" | Questions one at a time, with feedback |
-| "plan my exam prep" | A day-by-day plan up to the exam |
+| "plan my exam prep" | What the exam asks most, and a day-by-day plan |
+| "make my first lesson" | An interactive lesson for the first part |
+| "I finished lesson 1" | Your mistakes are read, and the next lesson repeats them |
+| "what should I do today?" | Today's step from your plan |
+| "here is an old exam" | It is filed, added to the plan and used for practice |
 | "sort my old folder" | Files you already have, put in order after your yes |
 | "make the solutions shorter" | The rule is changed and remembered |
 
@@ -56,7 +70,7 @@ What you write in the own-notes boxes stays when a book is updated.
 - Everything that does not come from your teacher's files is labelled *AI-generated*. AI makes mistakes, so check important facts against the slides.
 - It does not take graded tests or write hand-ins for you.
 - You log in yourself. It never asks for your password.
-- The books are built from your teachers' material. Share the link to this skill, not the finished books.
+- The books are built from your teachers' material. Share the link to this skill, not the finished books or lessons.
 - Check your school's rules before you bring AI-made notes to an exam.
 
 ## What is in here
@@ -65,8 +79,8 @@ What you write in the own-notes boxes stays when a book is updated.
 |---|---|
 | `plugin/` | The skill: instructions, build code, an example course |
 | `.claude-plugin/` | Lets Claude install it from the link |
-| `docs/` | The website and the ZIP |
+| `docs/` | The website, the example lesson and the ZIP |
 
 Something wrong or missing? [Report it here](https://github.com/Neural-Netchill/uni-bookbuilder/issues). Changes per version are in [CHANGELOG.md](CHANGELOG.md).
 
-**Free for your own studies.** You may not sell it, republish it or pass on copies: share the link instead. See the [licence](LICENSE). The website's fonts have their own licence (SIL OFL, in `docs/fonts`). Not connected to Anthropic, SDU or itslearning.
+**Free for your own studies.** You may not sell it, republish it or pass on copies: share the link instead. See the [licence](LICENSE). The fonts have their own licence (SIL OFL, in `docs/fonts` and `engine/lesson`). Not connected to Anthropic, SDU or itslearning.

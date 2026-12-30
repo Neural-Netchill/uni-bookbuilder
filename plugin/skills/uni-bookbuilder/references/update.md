@@ -3,8 +3,8 @@
 Starts with the student's keyword (default "update books"), or anything that means the same.
 
 1. **Read** CLAUDE.md, STATUS.md and INDEX.md. Run `folder.py check`: it lists files added by hand, missing files and books edited since the last delivery. "Own notes added" is fine.
-   - **Newer skill?** `check` prints the engine version. If the skill's `engine/VERSION` is higher, run the skill's own `folder.py init` on the study folder: it replaces only the engine, then say in one line that it was updated.
-2. **Look for new material** (`sources.md`): only what appeared after the last check, for every active course. Include exam info, moved lectures and deadlines.
+   - **Newer skill?** `check` prints the engine version. If the skill's `engine/VERSION` is higher, run the skill's own `folder.py init` on the study folder: it replaces only the engine. Run `add-course` again for each active course to get new subfolders, then say in one line what is new. If the student never chose about exam preparation or old exams, ask those two questions from `interview.md` now.
+2. **Look for new material** (`sources.md`): only what appeared after the last check, for every active course. Include exam info, moved lectures, deadlines and old exams or sample questions.
 3. **Look for new courses or a new semester** in the course list. Found one: ask whether to add it (below).
 4. **File** everything new and register it.
 5. **Show or go on**, as chosen in CLAUDE.md:
@@ -14,14 +14,18 @@ Starts with the student's keyword (default "update books"), or anything that mea
    - Teacher solutions arrived: compare with yours and update the notes.
    - Lecture moved: correct the date; ask before renumbering.
    - Slim book: add to the theme where it belongs, and update the theme map.
+   - Old exam or exam announcement: update the exam map and the plan (`teacher.md`). If a lesson is affected, correct it with the same ids (`lessons.md`).
 7. **Build, check, deliver** (`build.md`).
 8. **Write down** the round in STATUS.md, run `folder.py index`.
-9. **Report** in a few lines: new per course, changed exam facts first, upcoming deadlines, what you need from the student. If nothing is new, say that in one line.
+9. **Report** in a few lines: new per course, changed exam facts first, upcoming deadlines, days until the next exam and today's step if there is a plan, what you need from the student. If nothing is new, say that in one line.
 
 Interrupted, or the usage limit is near: finish the current lecture, save modules and notes, and write the exact next step in STATUS.md.
 
 ## New course in the same semester
 Ask only: which books or version, exam form (if not found), extras, and anything that should differ from the usual choices. Then `add-course`, collect, build. No new guide.
+
+## Before an exam
+An exam within about six weeks and no plan yet: offer exam preparation in one sentence (`teacher.md`). Once; if they say no, note it in STATUS.md.
 
 ## New semester
 1. Ask with choices: the course list you found, and "same settings as last semester?".

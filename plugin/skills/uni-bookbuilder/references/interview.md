@@ -12,7 +12,7 @@ Finish this before building. The defaults are a tested standard, so a student in
 ## First: quick or full?
 | Choice | What happens |
 |---|---|
-| **Quick start** (recommended) | Only round 1, "Which books?" and "Language". Everything else gets the standard setting. They can change it after the sample lecture |
+| **Quick start** (recommended) | Only round 1 (with old exams), "Which books?" and "Language". Everything else gets the standard setting. They can change it after the sample lecture |
 | **Choose everything** | All rounds below |
 
 Quick start still ends with the table of choices, so that nobody is surprised by a setting they never saw.
@@ -22,6 +22,9 @@ Quick start still ends with the table of choices, so that nobody is surprised by
 2. **Courses.** All of this semester's / start with one (recommended for a first try) / pick some.
 3. **Folder and old files.** Confirm the name and place of the study folder. Do they already have course files somewhere? Copy them in sorted (originals stay) / reorganize that folder itself / leave them. Details and safety questions: `reorganize.md`.
 4. **Sources.** Which of the places in guide.md section 5 they have, and what you may download without asking each time.
+5. **Old exams.** Always its own question, more than one answer possible: "Which information about past exams can you get?" I have files / they are on the course page or exam system / older students or a student association / none that I know of, please look. Then follow `sources.md`, "Past exams". Old exams decide what the books stress and what the lessons train, so ask before building.
+
+A round has at most 4 questions: ask number 5 on its own, right after the others.
 
 ## Round 2: the books
 Start with the first question alone: it decides which of the others to ask.
@@ -36,9 +39,11 @@ Then, only for the books they chose:
 
 ## Round 3: exams and updates
 1. **Exam form per course.** Say what you found and ask only about gaps: calculations, essay, multiple choice, oral, report, mixed.
-2. **Extras.** Offer when it fits each exam (default) / always an exam aid / none.
+2. **Preparing for exams.** Full guidance: exam plan, interactive lessons, practice, mock exam (recommended) / only aids and practice exams, when they fit / books only. Explain a lesson in one line: "a page with films, sliders and guided exam questions that checks your answers and remembers your mistakes".
 3. **Updates.** Show what is new and wait for one OK (default) / do everything and report afterwards.
 4. **Keyword.** "update books" (default) / their own word.
+
+How many days, how much time and what feels hardest are asked later, when the exam comes closer (`teacher.md`).
 
 Ask only if relevant: calendar reminders (off unless wanted; then 1 week and 2 days before exams, 1 hour before lectures), and whether the empty note boxes should stay.
 

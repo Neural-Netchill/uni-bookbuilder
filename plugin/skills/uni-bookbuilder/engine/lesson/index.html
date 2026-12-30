@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <button id="home" type="button">All stops</button>
+  <div id="dots" aria-hidden="true"></div>
+  <div class="seg" role="group">
+    <button type="button" id="pace-steps" data-pace="steps">Step by step</button>
+    <button type="button" id="pace-fast" data-pace="fast">Exam mode</button>
+  </div>
+</header>
+<main id="main" tabindex="-1"><p class="wait">Opening your lesson…</p></main>
+<footer id="nav"><div>
+  <button id="back" type="button" class="ghost">Back</button>
+  <span id="where"></span>
+  <button id="next" type="button" class="go">Next</button>
+</div></footer>
+<script src="helpers.js"></script>
+<script src="lesson.js"></script>
+<script src="films.js"></script>
+<script src="widgets.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>

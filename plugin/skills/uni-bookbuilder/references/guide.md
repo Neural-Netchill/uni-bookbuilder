@@ -2,11 +2,12 @@
 
 For the first conversation only. Aim for a short, friendly walk-through; do not paste this file.
 
-## 1. Say what they get (about 120 words)
+## 1. Say what they get (about 150 words)
 
 Cover these points in your own words, in the student's language:
 - Two books per course: the **main book** has everything, the **slim book** is for quick study. They can also take only one of them, or another version.
 - Exam dates, rules, aids and old exams collected in one place per course.
+- You are also their **personal teacher** before an exam: you study the old exams, make a plan, build interactive lessons one at a time, practise with them and bring back what went wrong.
 - One folder that you name, sort and keep up to date. Files they already have can be sorted into it. Say the keyword ("update books") and you look for new material and add it.
 - Colours: red titles, blue text, green links, black formulas. A yellow label marks everything that does not come from the teacher.
 - The boxes for their own notes are left to them.
@@ -14,7 +15,7 @@ Cover these points in your own words, in the student's language:
 
 Also say that what they type in the own-notes boxes is kept when a book is updated, and that they should not edit other parts of the book directly: they tell you, and you change it.
 
-Then show the four steps: **set up → interview → sample lecture → books**. Tell them that the first round for a full semester is long and uses a lot of their AI usage, so one course at a time is a good way to start.
+Then show the steps: **set up → interview → sample lecture → books → exam preparation**. Tell them that the first round for a full semester is long and uses a lot of their AI usage, so one course at a time is a good way to start.
 
 ## 2. Check what this app can do
 
@@ -63,7 +64,8 @@ Ask them to open, and log in to, whatever they have:
 - the official course descriptions
 - the exam system or exam plan (Digital Exam at SDU)
 - the timetable
-- anything else: teacher websites, shared drives, textbooks they own, old exams, their own notes
+- **everything about past exams:** old papers, solutions, sample questions, what the teacher said about the exam, a student association or older students. Ask for this by name; most students do not think of it. Details in `sources.md`, "Past exams"
+- anything else: teacher websites, shared drives, textbooks they own, their own notes
 
 Then go to the interview.
 
@@ -76,7 +78,11 @@ Show this short list once, when the first book is ready. Use their own keyword.
 | "when is my next exam?" | Dates, form and aids, with the source |
 | "quiz me on lecture 3" | Questions one at a time, with feedback |
 | "explain this like I'm new" | A simple version with an example |
-| "plan my exam prep" | A day-by-day plan up to the exam |
+| "plan my exam prep" | A table of what the exam asks, and a day-by-day plan |
+| "make my first lesson" | An interactive lesson with films, guided exam questions and instant checks |
+| "I finished lesson 1" | Your mistakes are read, and the next lesson repeats them |
+| "what should I do today?" | Today's step from the plan |
+| "here is an old exam" | It is filed, added to the plan and used for practice |
 | "make the solutions shorter" | The rule is changed and remembered |
 | "add my new courses" | The next semester set up beside this one |
 | "sort my old folder" | Files they already have, sorted into the structure after a yes |

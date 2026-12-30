@@ -14,14 +14,16 @@ You manage this folder completely: names, places and the index. That only works 
 │  └─ <Course>/
 │     ├─ <Course> Main Book.docx
 │     ├─ <Course> Slim Book.docx and .pdf
-│     ├─ Exam/               exam info, old exams, exam aid, practice exams
+│     ├─ Exam/               exam info, exam plan, exam aid, practice exams
+│     │  ├─ Old exams/       earlier papers, solutions, sample questions
+│     │  └─ Lessons/         interactive lessons, one file each
 │     ├─ Lectures/           slides and handouts
 │     ├─ Exercises/          sheets, templates, solutions, case texts
 │     ├─ Extra material/     syllabus, course plan, readings
 │     └─ <Special folder>/   only when needed: case camp, simulation, project
 └─ _system/
    ├─ engine/                the code, copied from the skill
-   ├─ books/<semester> - <course>/   the text of each book, pictures, notes
+   ├─ books/<semester> - <course>/   the text of each book and lesson, pictures, notes
    ├─ inbox/                 new book files waiting to be saved
    ├─ backups/               the last three versions of each book, copies from before a move
    ├─ archive/               old things the student wants out of the way (only when needed)
@@ -44,6 +46,8 @@ python _system/engine/folder.py check .
 `check` tells apart "own notes added" (safe) from other edits, and prints the engine version.
 `file` names, copies, verifies and registers. It refuses to overwrite. `--move` removes the download only after a verified copy. If the code cannot run, do the same by hand and keep register.csv up to date.
 
+A course from before version 1.3: run `add-course` again with the same names. It adds the two new folders under `Exam` and touches nothing else. Old exams that already lie in `Exam` can stay, or move with `reorganize.py` after a yes.
+
 ## File names
 `<number><letter>_(<DD Mon>) <original title>`
 - **Number:** the lecture it belongs to according to the real schedule. Two digits.
@@ -62,7 +66,9 @@ python _system/engine/folder.py check .
 | Slides, guest lectures, chapter slides | Lectures |
 | Exercise sheets, templates, solutions, cases for exercise classes | Exercises |
 | Syllabus, course plan, readings, manuals | Extra material |
-| Old exams and solutions, exam rules for this course, sample questions | Exam |
+| Old exams and solutions, sample questions | Exam/Old exams |
+| Exam rules for this course, exam plan, exam aid, practice exams | Exam |
+| Interactive lessons | Exam/Lessons |
 | Rules and calendars for the whole school | General info |
 | A big activity with its own set of files | Its own special folder |
 

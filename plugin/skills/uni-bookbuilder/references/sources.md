@@ -36,7 +36,7 @@ Collect for every course and write it in `info.js` (see `main-book.md`, Exam inf
 | Form, duration, aids, grading, ECTS | Official course description |
 | Exact date, time, room, hand-in rules | Exam plan or exam system |
 | What is examined, number of questions, sample questions | Exam announcement, exam slides, last lectures |
-| Old exams and solutions | Course files, "exam" folders |
+| Old exams and solutions | See "Past exams" below; always ask the student too |
 | Mandatory work that must be passed first | Syllabus, announcements |
 | Re-exam | Course description, exam plan |
 
@@ -45,3 +45,32 @@ Collect for every course and write it in `info.js` (see `main-book.md`, Exam inf
 - **Two sources disagree:** write both with their source and date, and ask the student. Never choose silently.
 - Not found: "not announced yet", and add it to the open list in STATUS.md.
 - If calendar reminders are on, create or update them now, with the source and check date in the description. Ask before deleting any event.
+
+## Past exams
+Nothing says more about an exam than earlier ones. Look yourself **and** ask the student, in the interview, again when exam preparation starts, and once more if you still have fewer than two.
+
+**Where to look and what to ask for**
+| Place | Look or ask for |
+|---|---|
+| Course page | Folders called exam, old exams, assignments, "previous"; the last two lectures; announcements about the exam; sample questions |
+| Exam system or exam office, library | An archive of earlier papers; examiner reports; pass rates and grade statistics |
+| Earlier years of the same course | The old course page, if the student still has access; the older course description, to see what changed |
+| The teacher | "Which old exams come closest to this year's?" and "Is there a sample with solutions?" |
+| Student association, older students, study group | Papers and their own solutions; which topics came up |
+| The textbook | End-of-chapter questions, if the exams look like them |
+| The same course at another university, on its public website | Extra practice only. Another teacher, another exam |
+
+Offer to write the short message to the teacher or the association. The student sends it.
+
+**What they remember.** Someone who took the exam can describe topics and form, if the school allows that. Write it down as "told by a student, not checked".
+
+**What is not allowed**
+- Nothing from an exam that is running or not published yet, and no leaked papers. If something looks like that, do not open it, and say why.
+- Do not go around a login or a paywall, and do not create accounts. Papers on note-sharing sites are often uploaded without permission: tell the student, and prefer the school's own sources.
+- The papers are for the student's own preparation. Keep lessons that show them private.
+
+**File each one** in `<Course>/Exam/Old exams`, for example `00a_ Exam February 2024.pdf` and `00b_ Exam February 2024 solution.pdf`, with `--source` (who or where) and `--note "official"`, `"from a student"` or `"other university"`. Write in the exam info under "Old exams" how many there are, from which years, with or without solutions.
+
+**Then use them:** the exam map in `teacher.md`, examples and emphasis in the books, the lessons, and one complete paper kept aside for the mock exam. Check first that each paper still fits: same teacher, same syllabus, same form, same aids? Official solutions can be wrong too; recompute them.
+
+**None to be found?** Say it, write it in the open list of STATUS.md, and build the practice from sample questions, learning goals and exercise classes, marked ⟪AI⟫.

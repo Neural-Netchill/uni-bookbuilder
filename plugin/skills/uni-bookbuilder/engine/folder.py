@@ -2,7 +2,7 @@
 """folder.py: looks after the study folder. Standard library only, so it runs anywhere Python 3.8+ exists.
 
   init        ROOT                                       create the top level (guide files, General info, _system)
-  add-course  ROOT "S1 Autumn 2026" "Course name"        create a course with its subfolders and book data folder
+  add-course  ROOT "S1 Autumn 2026" "Course name"        create a course with its subfolders and book data folder (run again: adds only what is missing)
   file        ROOT SRC "S1 Autumn 2026/Course/Lectures" --no 04a --date 2026-09-25 --source "itslearning, Resources"
   used        ROOT "path of a filed file" "Main Book, lecture 4"
   deliver     ROOT NEWFILE "S1 Autumn 2026/Course/Course Main Book.docx"
@@ -16,7 +16,7 @@ import argparse, csv, datetime, hashlib, json, os, re, shutil, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import notes as N
 
-SUBS = ['Exam', 'Lectures', 'Exercises', 'Extra material']
+SUBS = ['Exam', 'Exam/Old exams', 'Exam/Lessons', 'Lectures', 'Exercises', 'Extra material']
 TOP = {'CLAUDE.md', 'AGENTS.md', 'STATUS.md', 'INDEX.md'}
 COLS = ['path', 'date', 'source', 'added', 'used_in', 'note']
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
@@ -69,14 +69,13 @@ def cmd_init(a):
     for d in ['General info', '_system/engine', '_system/books', '_system/backups', '_system/inbox']: (root / d).mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
     if here != (root / '_system' / 'engine').resolve():
-        for f in here.iterdir():
-            if f.is_file(): shutil.copyfile(f, root / '_system' / 'engine' / f.name)
-        (root / '_system/engine/starter').mkdir(exist_ok=True)
-        for f in (here / 'starter').iterdir(): shutil.copyfile(f, root / '_system' / 'engine' / 'starter' / f.name)
+        for f in here.rglob('*'):
+            if f.is_file() and '__pycache__' not in f.parts and 'node_modules' not in f.parts:
+                to = root / '_system' / 'engine' / f.relative_to(here); to.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(f, to)
         print('engine version', version(root / '_system' / 'engine'))
     tpl = here.parent / 'assets' / 'templates'
     for n in ['CLAUDE.md', 'AGENTS.md', 'STATUS.md']:
-        if (root / n).exists(): print('kept existing', n, '' if 'uni-bookbuilder' in (root / n).read_text(encoding='utf-8', errors='replace') or '_system' in (root / n).read_text(encoding='utf-8', errors='replace') else "<- the student's own file, not the guide file: ask where it may go, then run init again")
+        if (root / n).exists(): print('kept existing', n, '' if any(w in (root / n).read_text(encoding='utf-8', errors='replace') for w in ('uni-bookbuilder', '_system', '](CLAUDE.md)')) else "<- the student's own file, not the guide file: ask where it may go, then run init again")
         elif (tpl / n).exists(): shutil.copyfile(tpl / n, root / n); print('created', n, '(fill in every {{...}})')
     if not reg_path(root).exists(): write_reg(root, {})
     cmd_index(argparse.Namespace(root=str(root)))

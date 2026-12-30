@@ -1,23 +1,33 @@
 # Extras: exam aid, cheat sheet, practice exam
 
+Interactive lessons have their own file: `lessons.md`. The order of everything before an exam: `teacher.md`.
+
 Offer them when they fit; do not make them unasked. First settle the exam info: form, duration, number of questions, **which aids are allowed**, and **whether AI-made notes are allowed**. If the school's rules do not say, tell the student to ask before they bring one.
 
 | Exam | Offer |
 |---|---|
-| Written, printed or digital aids allowed | Exam aid |
-| Written, no aids | Cheat sheet for learning, practice exam |
-| Multiple choice | Practice exam with explanations, cheat sheet |
-| Oral or project report | Question cards with answer outlines, report checklist |
+| Written, printed or digital aids allowed | Lessons, exam aid, mock exam |
+| Written, no aids | Lessons, cheat sheet for learning, practice exam |
+| Multiple choice | Lessons with a timed test, practice exam with explanations, cheat sheet |
+| Oral or project report | Question cards with answer outlines, report checklist, lessons for the difficult topics |
 
 All use one module each (see `assets/example/practice.js`) and are saved in the course's `Exam` folder. Build: `book.py build <data> practice.js`.
 
-## Exam aid (organised by problem type, about half the slim book)
-1. **Finder** on page 1: wording of the question → problem type → page. The student searches under time pressure, so this matters most.
-2. **One page per problem type:** Spot it · Method in numbered steps · Formulas · Worked mini example · Empty answer table · Traps.
-3. **Old exams:** step plan with minutes per question.
-4. Short answers for discussion questions, glossary, hand-in checklist, formula index.
+## Exam aid
+For someone who may look things up during the exam, under time pressure. In this order, tested with students who felt lost before:
+1. **Finder,** page 1: the words of the question → topic → page. Below it: "explain" and "comment" questions → page with a text to adapt.
+2. **How to answer,** page 2: minutes per point, what to do when stuck, what a full answer looks like, what the exam verbs want (calculate, explain, comment), signs and short forms, what to check before handing in.
+3. **All definitions,** from the first words you need to the special ones, grouped by theme. Three columns: term **and its other names**, meaning in plain words, example. Use one small example firm or case for all of them.
+4. **All formulas,** in words, each with a tiny example and what the letters mean.
+5. **Topics in depth,** from simple to difficult: Spot it · the idea · numbered steps · a solved old question · an empty answer table · sentences for "explain" questions · traps.
+6. **Old exams:** which page solves which question, and how many minutes it gets.
+7. **A to Z index** with every term and synonym.
 
-Test it: solve each old exam using only the aid. Fill every gap you find. Page numbers in the finder must match the PDF.
+For a course without calculations, models and theories take the place of the formulas, and each topic gets "how to use it on a case" and a sample answer.
+
+Rules: definitions and formulas come first, so that a beginner can start on page 3. Refer to page numbers and check them in the PDF. Mark your own explanations and answers ⟪AI⟫. Keep the answers to the exam saved for the mock out of it, in a separate file.
+
+**Test it twice.** Solve each old exam with nothing but the aid. Then read it as someone who knows nothing and wants a top grade: every word that is used before it is explained is a gap. Fill all gaps.
 
 ## Cheat sheet (1–2 pages)
 Formulas, models, definitions, how they connect. Use `margin: 700` and `size: 17`. Everything on it must also be in the slim book.
