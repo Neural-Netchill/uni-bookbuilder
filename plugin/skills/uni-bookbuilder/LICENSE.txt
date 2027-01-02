@@ -20,7 +20,7 @@ If you break these terms, your permission to use the skill ends.
 
 Rights that the law gives you, and rights that GitHub's Terms of Service give to its users (such as viewing and forking a public repository on GitHub), are not affected.
 
-The fonts in docs/fonts belong to their makers and have their own licence (SIL Open Font License, included there).
+The fonts in docs/fonts belong to their makers and have their own licence (SIL Open Font License, included there). So does the Word library in engine/vendor (MIT, included there).
 
 The skill is provided as it is, without any warranty. As far as the law allows, the copyright holder is not liable for any damage or loss from using it. Check important facts, such as exam dates, at the source.
 

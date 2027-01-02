@@ -3,7 +3,7 @@
 A book is a set of small text modules in `_system/books/<semester> - <course>/`. The code in `_system/engine/` turns them into Word. The modules are the real book: keep them in the study folder, never only in a temporary workspace that is wiped.
 
 ## 1. Workspace
-- **Tools:** `python _system/engine/book.py doctor`. Needed: Node.js 18+ with `npm install -g docx@9`. LibreOffice and poppler give the PDF and page pictures.
+- **Tools:** `python _system/engine/book.py doctor`. Needed: Node.js 18+ and nothing else (the Word library is included). LibreOffice and poppler give the PDF and page pictures.
 - **AI runs on the student's computer:** work in the study folder directly.
 - **AI runs in the cloud with folder access (Claude):** copy `_system/engine`, `_system/look.json` and the course's data folder to the workspace with the same relative places. After building, copy the changed modules, pictures and notes back, and put the finished files in `_system/inbox/`.
 - **Upload mode:** build in the workspace, send the books and a ZIP of `_system`.

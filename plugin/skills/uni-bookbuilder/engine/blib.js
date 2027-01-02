@@ -1,7 +1,7 @@
 // blib.js: the ONLY place where colours, fonts, spacing and Word objects are defined.
 // Lecture modules use these helpers and never write raw colours or raw docx objects for text.
-// Tested with Node 18+ and docx 9.x  (npm install docx@9).
-const d = require('docx');
+// Needs only Node 18+: the docx library is included (vendor/docx.cjs).
+const d = require('./vendor/docx.cjs');
 const fs = require('fs');
 const path = require('path');
 

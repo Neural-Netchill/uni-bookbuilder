@@ -1,36 +1,61 @@
 # First-time guide
 
-For the first conversation only. Short and friendly; do not paste this file.
+For the first conversation only. The order is always the same, so that nobody gets lost:
 
-## 1. Say what they get (about 80 words)
-In the student's language:
-- **Books:** a main book with everything and a slim one for quick study, per course.
-- **A teacher:** I study the old exams, make a plan, build lessons with films and exam questions, and bring back what went wrong.
-- **One tidy folder:** I name, sort and update everything. You say "update books" and I look for new material.
-- **Yours stays yours:** I never delete your files, type passwords or take graded tests. A yellow label marks what does not come from your teacher.
+**welcome → one question → set up what is missing → four questions → table of choices → sample lecture → the rest**
 
-Then the way: **set up → a few questions → sample lecture → books → exam preparation**. Say that a full semester uses a lot of their AI usage, so one course first is a good start.
+One step per message. Texts in quote marks below are ready to say: translate them into the student's language, fill in the `<...>` parts, and otherwise keep them as they are. Never ask for something in the welcome that you can find out yourself, and do not mention files, commands or settings yet.
+
+## 1. Welcome
+Look at your own tools first (section 2), without telling the student. Then send this:
+
+> **Welcome! I turn your course material into study books, and then I help you get ready for the exam.**
+>
+> | You get | What it is |
+> |---|---|
+> | **Main book** | Everything from the lectures, explained in order |
+> | **Slim book** | The short version, for quick study |
+> | **Exam help** | A plan from old exams, interactive lessons, practice |
+> | **A tidy folder** | I name, sort and update the files for you |
+>
+> **How it goes:** you answer a few questions → I make one sample lecture → you say what to change → I make the rest.
+>
+> **Good to know:** I never delete your files, never ask for a password and never take graded tests. What does not come from your teacher gets a yellow label. Books use a lot of your AI usage, so we start with one course.
+
+Then one question, as answer boxes:
+
+| How do you want to start? | Then |
+|---|---|
+| **Make my first course** (recommended) | Section 2, and on |
+| **Show me an example first** | Give these links, then ask again: [pages from both books](https://neural-netchill.github.io/uni-bookbuilder/), [an exam lesson to try](https://neural-netchill.github.io/uni-bookbuilder/lesson/) |
+| **I have an exam soon** | `teacher.md`: start with the old exams and the days left. Books can come later |
+| **Sort my messy folder** | `reorganize.md` |
+
+Did their first message already answer this ("make a book of these slides")? Send the welcome in two sentences, skip the question and go on.
 
 ## 2. Check what this app can do
 
-Look at your own tools before asking the student anything.
+Look at your own tools; do not ask the student what the app can do.
 
 | You need | For | If missing |
 |---|---|---|
 | Read and write access to a folder on their computer | Saving everything in place | Upload mode, below |
-| A shell or code tool with Python and Node.js | Building the books | Run `python engine/book.py doctor`; it lists what is missing and how to get it |
+| A shell or code tool with Python and Node.js | Building the books | Run `python engine/book.py doctor`. Only Node.js is a must; the rest is optional. Install what you can yourself. Tell the student only if something they must do is left, as one step |
 | A browser you can control | Reading itslearning and the exam plan | They download the files, you do the rest |
 | Calendar connector | Only if they want reminders | Skip it |
 
-Tell them in one line which mode applies:
-- **Full:** folder and browser available. You do nearly everything.
-- **Upload:** no folder access. They upload course files and save what you send back; you tell them exactly where each file goes. Also send them a ZIP of the whole study folder at the end of each session and ask for it back next time, because it holds the memory.
+Then say which way applies, in one line:
+- **Folder and browser:** "I can work in your folder and open your course page, so you only have to log in."
+- **Folder, no browser:** "I can work in your folder. You download the course files, I sort them."
+- **Upload** (no folder access): "Send me the slides of your first lecture here in the chat, and I send the finished books back." Do not make them set up a folder first. They save what you send back; you tell them where each file goes. At the end of each session also send a ZIP of the whole study folder and ask for it back next time, because it holds the memory.
+
+Something would make it much easier (a folder, the browser)? Offer it once, as a choice: "Set it up now" or "Go on without it". Then only the steps of section 3 or 4 that are missing.
 
 ## 3. Setting it up in Claude
 
-Checked December 2026. Menus change; if a name differs, look for the closest match, and check support.claude.com when stuck.
+Checked January 2027. Menus change; if a name differs, look for the closest match, and check support.claude.com when stuck.
 
-1. **Install the skill,** if it is not installed yet (they may have pasted the link into a chat; that helps in this chat only and saves nothing). Settings → Capabilities: switch on code execution and file creation. Then Plugins (or Customize → Plugins) → Add → **Add marketplace**, paste `https://github.com/Neural-Netchill/uni-bookbuilder`, and add *Uni Bookbuilder*. Works on the free plan too. If that is not possible: Add → Upload plugin, with the ZIP from the website. Then start a new chat.
+1. **Install the skill,** if it is not installed yet (they may have pasted the link into a chat; that helps in this chat only and saves nothing). Settings → Capabilities: switch on code execution and file creation. Then Customize → Plugins → Add → **Add marketplace** → Add from a repository, paste `https://github.com/Neural-Netchill/uni-bookbuilder`, and add *Uni Bookbuilder*. Works on the free plan too. If that is not possible: Add → Upload plugin, with the ZIP from the website. Then start a new chat.
 2. **Folder (paid plans).** Install the Claude desktop app and keep it open. Create one new, empty folder, for example `SDU` or the school's name, on the desktop or in Documents, or pick the school folder they already have. Add it to the chat, and add the Downloads folder as well, because course files land there.
    *Course files in other folders already? You can sort them into this structure (`reorganize.md`). Add those folders to the chat too. Nothing moves before they have seen the list and said yes.*
 3. **Browser (paid plans, Google Chrome).** Install the "Claude in Chrome" extension, sign in, then switch it on under connectors and in this chat.
@@ -38,7 +63,7 @@ Checked December 2026. Menus change; if a name differs, look for the closest mat
 5. **Project (recommended).** Make one project for the semester and always work there, so chats stay together. The folder itself is the real memory.
 6. **Permissions.** They will be asked before you open sites or change folders. Approving the study folder and the school site is enough. They never need to switch all approvals off.
 
-Do one step at a time: say what to click, wait, check that it worked by using the tool, then go on. Skip what is already done.
+**One step per message:** what to click, in at most three short lines, and "tell me when it is done". Check that it worked by using the tool, then go on. Skip what is already done. If a step fails twice, leave it, go on without it and say what that means for them.
 
 ## 4. Setting it up in another AI tool
 
@@ -52,11 +77,9 @@ The skill follows the open SKILL.md format, but only Claude has been tested. Say
 6. After setup the folder explains itself: `AGENTS.md` sends the tool to `CLAUDE.md`, and the build code is in `_system/engine/`.
 
 ## 5. Point them to their sources
-Ask them to open, and log in to, what they have: course platform (itslearning at SDU), course descriptions, exam system or exam plan (Digital Exam at SDU), timetable, and anything else such as teacher websites, shared drives or their own notes.
+After the interview, when you know the course: ask them to open, and log in to, what they have: course platform (itslearning at SDU), course descriptions, exam system or exam plan (Digital Exam at SDU), timetable, and anything else such as teacher websites, shared drives or their own notes.
 
 Ask for **past exams** by name: old papers, solutions, sample questions, what the teacher said, a student association, older students. Most students do not think of it (`sources.md`, "Past exams").
-
-Then go to the interview.
 
 ## 6. After the first book: what they can say
 Show only this, once, with their own keyword:

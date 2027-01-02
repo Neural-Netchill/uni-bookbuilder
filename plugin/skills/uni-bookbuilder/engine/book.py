@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""book.py: builds and checks a book. Needs Node.js with the docx package; LibreOffice and poppler for PDF and page pictures.
+"""book.py: builds and checks a book. Needs Node.js; LibreOffice and poppler for PDF and page pictures.
 
   doctor                                 what is installed, what is missing, what still works without it
   build DATA all|main|slim|info|MODULE.js  build, post-process, check links; result in DATA/out/ (all = the books this course has + exam info)
@@ -27,9 +27,9 @@ def soffice():
         if shutil.which(c) or Path(c).exists(): return shutil.which(c) or c
 def doctor():
     ok = True
-    n = shutil.which('node'); has = n and subprocess.run([n, '-e', "require('docx')"], capture_output=True, env=node_env(), cwd=HERE).returncode == 0
+    n = shutil.which('node'); has = n and subprocess.run([n, '-e', "require('./vendor/docx.cjs')"], capture_output=True, cwd=HERE).returncode == 0
     for name, good, need, fix in [
-        ('Node.js', n, True, 'install from nodejs.org'), ('docx package', has, True, 'npm install -g docx@9'),
+        ('Node.js', n, True, 'install from nodejs.org (version 18 or newer)'), ('Word builder', has, True, 'update Node.js to version 18 or newer; if that is not it, run folder.py init from the skill again'),
         ('LibreOffice', soffice(), False, 'without it: no PDF and no page check; Word can save the PDF instead'),
         ('poppler (pdftotext, pdftoppm)', shutil.which('pdftotext') and shutil.which('pdftoppm'), False, 'without it: read the PDFs with another tool')]:
         print(('OK      ' if good else 'MISSING ') + name + ('' if good else ' -> ' + fix)); ok &= bool(good) or not need

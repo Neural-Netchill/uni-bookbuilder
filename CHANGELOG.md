@@ -1,5 +1,12 @@
 # Changes
 
+## 1.5.0 (January 2027)
+- A clear first conversation: a short welcome that explains what you get and how it works, then one question about how you want to start.
+- The interview has fixed questions with ready answers, so that every AI asks the same way. Four questions, then one table with everything it will make.
+- See an example first, go straight to an exam, or sort a messy folder: you choose at the start.
+- Nothing extra to install: the library that makes the Word files is included.
+- After the sample lecture you say with three quick choices what should change.
+
 ## 1.4.0 (December 2026)
 - Simpler to start: four questions, then a sample lecture. "Choose everything" is still there.
 - Simpler to use: five sentences to remember, such as "what should I do today?".

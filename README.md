@@ -27,16 +27,24 @@ Take both books, only one, or another version: shorter, exam-only, an exercise b
 ## Install it in Claude
 
 1. In Claude, open **Settings → Capabilities** and switch on code execution and file creation.
-2. Open **Plugins** (or **Customize → Plugins**), then **Add → Add marketplace**.
+2. Open **Customize → Plugins**, then **Add → Add marketplace → Add from a repository**.
 3. Paste this link: `https://github.com/Neural-Netchill/uni-bookbuilder`
 4. Add **Uni Bookbuilder** from the list.
-5. Start a new chat and write: *"Set up my study books with uni-bookbuilder."*
+5. Start a **new chat** and write: *"Start uni-bookbuilder."*
 
 **Just pasting the link into a chat does not install it.** Claude can read the page, but the skill is not saved for your next chat.
 
 **No "Add marketplace"?** [Download the ZIP](https://github.com/Neural-Netchill/uni-bookbuilder/raw/main/docs/uni-bookbuilder.zip), do not unpack it, and choose **Add → Upload plugin**, or in older menus **Customize → Skills → + → Upload a skill**. With the ZIP you install new versions yourself.
 
-It then guides you through the rest and asks you a few multiple-choice questions before it builds anything.
+**What happens then**
+
+1. It explains in a few lines what you get and how it works.
+2. It asks four multiple-choice questions: which course, where the files are, which old exams you can get, which language. Your own words work too.
+3. It shows one table with everything it will make. You say yes, or change something.
+4. You get one sample lecture, and say what should be different.
+5. It makes the rest.
+
+You need nothing but Claude: no Word add-ins, nothing to program.
 
 It installs on every Claude plan. Working directly in a folder on your computer, or in your browser, needs a paid plan. Without one, you upload files to the chat and save what comes back. (Claude's guides: [plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude), [skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude))
 
@@ -46,7 +54,7 @@ It installs on every Claude plan. Working directly in a folder on your computer,
 
 [Download the ZIP](https://github.com/Neural-Netchill/uni-bookbuilder/raw/main/docs/uni-bookbuilder.zip), unpack it and put the `uni-bookbuilder` folder where your tool looks for skills (for Codex: `.agents/skills`). No skills in your tool? Put the folder inside your study folder and write: *"Read uni-bookbuilder/SKILL.md and follow it."*
 
-The tool must be able to read files and run Python and Node.js. So far the skill has only been tested in Claude.
+Then write: *"Start uni-bookbuilder."* The tool must be able to read files and run Python and Node.js (18 or newer); nothing else has to be installed. So far the skill has only been tested in Claude.
 
 ## What you can say
 
@@ -80,4 +88,4 @@ What you write in the own-notes boxes stays when a book is updated.
 
 Something wrong or missing? [Report it here](https://github.com/Neural-Netchill/uni-bookbuilder/issues). Changes per version are in [CHANGELOG.md](CHANGELOG.md).
 
-**Free for your own studies.** You may not sell it, republish it or pass on copies: share the link instead. See the [licence](LICENSE). The fonts have their own licence (SIL OFL, in `docs/fonts` and `engine/lesson`). Not connected to Anthropic, SDU or itslearning.
+**Free for your own studies.** You may not sell it, republish it or pass on copies: share the link instead. See the [licence](LICENSE). The fonts and the Word library have their own licences (SIL OFL, in `docs/fonts` and `engine/lesson`; MIT, in `engine/vendor`). Not connected to Anthropic, SDU or itslearning.

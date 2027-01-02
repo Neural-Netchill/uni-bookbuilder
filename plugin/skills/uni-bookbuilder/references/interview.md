@@ -1,62 +1,78 @@
 # The interview
 
-Finish this before building. The defaults are a tested standard, so a student in a hurry can accept them all; every one of them can be changed, now or later.
+Finish this before building. The standard settings are tested, so a student in a hurry can accept them all; each one can be changed, now or later.
 
 ## How to ask
-- Up to 4 questions per round, 2–4 options each, recommended option first, one line on what each choice means.
-- **Every round, say that they can answer in their own words.** If the answer-box tool has no free-text field, add an option "Something else (I'll type it)".
-- First find out what you can yourself (course list, exam forms) and ask them to confirm it. Do not ask what a page already tells you.
-- Say where they are ("round 2 of 3"), and keep each question to one line. Long question lists lose people.
-- Follow up when an answer is unclear or opens a real choice. Do not add rounds for details that would not change the result: pick a sensible default and say so.
+- **Use the cards below as they are:** translate them, fill in the `<...>` parts, keep the order. The first answer is the recommended one; mark it "(recommended)". The text after the colon says what the answer means.
+- Use the answer-box tool if there is one, up to 4 questions at once. If not, number the questions and letter the answers, and end with: "Reply like this: 1a, 2c. Or just write it in your own words."
+- **An answer in their own words is always fine.** Say so once per round. If the answer boxes have no free-text field, add "Something else (I'll type it)".
+- Look up first what you can (course list, exam form) and put it in the answers. Skip a question that is already answered.
+- "I don't know" means the recommended answer. Do not ask again.
+- Ask a follow-up only if the answer changes what you make. For small details pick something sensible and say so.
 
-## First: quick or full?
-| Choice | What happens |
-|---|---|
-| **Quick start** (recommended) | One round of four questions, below. Everything else gets the standard setting, and they can change it after the sample lecture |
-| **Choose everything** | Rounds 1 to 3 |
+## The four questions (everyone)
+> "Four quick questions, then I make a sample. Your own words are always fine."
 
-**Quick start:**
-1. **Courses:** start with one (recommended) / all of this semester's / pick some. School and semester: say what you found.
-2. **Files they have:** none, use the course page / copy them in, sorted (originals stay) / reorganize that folder itself.
-3. **Old exams** (more than one answer): I have files / on the course page or exam system / older students or an association / please look.
-4. **Language:** English with the course's terms / the course's language / another one.
+| | Question | Answers |
+|---|---|---|
+| 1 | **Which course do we start with?** | `<the 2 or 3 most likely courses, nearest exam first>` · All of this semester's: takes much more of your AI usage. *No course list? Ask them to type school, semester and course* |
+| 2 | **Where are the course files?** | On the course page: I collect them after you log in · On my computer: I copy them in, sorted, and your originals stay · In a folder you may sort: you see the full list before anything moves · I upload them here |
+| 3 | **Which old exams can you get?** (more than one) | I have some · They are on the course page or in the exam system · Older students or a student association may have them · I don't know: please look |
+| 4 | **Which language should the books have?** | English, with the course's own terms · `<the course's language>` · `<the student's language, if different>`, with the course's own terms |
 
-Confirm folder name, sources and downloads in one line instead of asking. Quick start still ends with the table of choices, so that nobody is surprised by a setting they never saw.
+Offer only what works here: without a browser, leave out "On the course page" and say how to download instead.
 
-## Round 1: what and where
-1. **School and semester.** Options from what you know, e.g. "SDU, S1 Autumn 2026".
-2. **Courses.** All of this semester's / start with one (recommended for a first try) / pick some.
-3. **Folder and old files.** Confirm the name and place of the study folder. Do they already have course files somewhere? Copy them in sorted (originals stay) / reorganize that folder itself / leave them. Details and safety questions: `reorganize.md`.
-4. **Sources.** Which of the places in guide.md section 5 they have, and what you may download without asking each time.
-5. **Old exams.** Always its own question, more than one answer possible: "Which information about past exams can you get?" I have files / they are on the course page or exam system / older students or a student association / none that I know of, please look. Then follow `sources.md`, "Past exams". Old exams decide what the books stress and what the lessons train, so ask before building.
+Everything else gets the standard. Go straight to "The table of choices"; whoever wants more choices gets them there.
 
-A round has at most 4 questions: ask number 5 on its own, right after the others.
+## The table of choices
+Always show it, so that nobody is surprised by a setting they never saw:
 
-## Round 2: the books
-Start with the first question alone: it decides which of the others to ask.
+> **This is what I will make:**
+>
+> | | |
+> |---|---|
+> | Course | `<course, school, semester>` |
+> | Books | Main book (complete) and slim book (by theme, about a quarter as long) |
+> | Language | `<language>` |
+> | Look | Red titles, blue text, green links |
+> | Exam | `<form and date, or "not found yet, I will look">` |
+> | Exam help | Plan, interactive lessons, practice, mock exam |
+> | Files from | `<sources>`. I may download course files without asking each time |
+> | Saved in | `<folder, or "you save what I send">` |
+> | Updates | You say "update books"; I show what is new and wait for your OK |
 
-**Which books?** Main + slim (recommended) / main only / slim only / another version. Read `versions.md` before asking; for "another version" follow up with the two or three that fit. The answer may differ per course.
+Then ask **"Is this right?"**: Yes, make the sample · Change the books · Change the look · Change something else. For a change ask only the matching cards below, show the table again, and go on.
 
-Then, only for the books they chose:
-1. **Level of detail (main book).** Complete, every slide and exercise (default) / complete but shorter explanations / only what the exam covers.
-2. **Language.** English with course terms as in the slides (default) / the course's language / another language with the terms kept.
-3. **Look.** Red titles, blue text, green links (default) / black and white for printing / larger text / other colours. Ready-made settings are in `build.md`, section 3.
-4. **Slim book.** By theme, about a quarter of the main book (default) / even shorter / by lecture.
+## More choices (only when asked for)
+Questions 1 to 4 of a group can go together. Books first, because the answer decides what else to ask.
 
-## Round 3: exams and updates
-1. **Exam form per course.** Say what you found and ask only about gaps: calculations, essay, multiple choice, oral, report, mixed.
-2. **Preparing for exams.** Full guidance: exam plan, interactive lessons, practice, mock exam (recommended) / only aids and practice exams, when they fit / books only. Explain a lesson in one line: "a page with films, sliders and guided exam questions that checks your answers and remembers your mistakes".
-3. **Updates.** Show what is new and wait for one OK (default) / do everything and report afterwards.
-4. **Keyword.** "update books" (default) / their own word.
+| | Question | Answers |
+|---|---|---|
+| **Books** | Which books do you want? | Both · Only the main book · Only the slim book · Another version: shorter, exam only, exercises, your idea (`versions.md`) |
+| | How detailed should the main book be? | Every slide and exercise · Everything, explained more briefly · Only what the exam covers |
+| | How should the slim book be? | By theme, about a quarter · Even shorter · By lecture |
+| **Look** | How should the books look? | Red titles, blue text, green links · Black and white for printing · Larger text, easier to read · Other colours (settings: `build.md`, section 3) |
+| **Exam** | What kind of exam is it? *Only if you did not find it* | Calculations · Multiple choice · Essay or case · Oral or report. Mixed: more than one |
+| | How much exam help do you want? | All: plan, lessons, practice, mock exam · Only aids and practice exams · None, just books |
+| **Updates** | When there is new material? | Show me first · Do everything, then tell me |
+| | Which words start an update? | "update books" · My own word |
 
-How many days, how much time and what feels hardest are asked later, when the exam comes closer (`teacher.md`).
+Explain a lesson in one line if they ask: "a page with films, sliders and guided exam questions that checks your answers and remembers your mistakes".
 
-Ask only if relevant: calendar reminders (off unless wanted; then 1 week and 2 days before exams, 1 hour before lectures), and whether the empty note boxes should stay.
+The books can differ per course. Calendar reminders are off unless the student asks (then 1 week and 2 days before exams, 1 hour before lectures). Days, time and what feels hardest are asked when the exam comes closer (`teacher.md`).
 
-## Close it
-Show a table of all choices, defaults included, and ask "Is this right, or do you want to change anything?" After the yes:
-1. Files they already have: sort them first (`reorganize.md`). Then set up the folder (`folder.md`) and write every choice into CLAUDE.md.
-2. Put colours, font and translated labels in `_system/look.json` (`build.md`).
-3. Collect and file the material (`sources.md`).
-4. **Sample first:** build lecture 1 of one course, plus one slim theme from it (only the books they chose). Run a coverage check on the sample too (`build.md`). Ask about depth, look and tone, again with choices. Write changes into CLAUDE.md.
-5. Only then build the rest, one course at a time.
+## After the yes
+Say what happens now and roughly in which order; then work without more questions until the sample is ready.
+1. Set up the folder (`folder.md`), sort files they already have (`reorganize.md`), and write every choice, also the standard ones, into CLAUDE.md. Colours, font and translated labels go in `_system/look.json` (`build.md`).
+2. Collect and file the material (`sources.md`): for the sample, lecture 1 and the exam info are enough.
+3. **Sample:** lecture 1 of the main book and one slim theme from it (only the books they chose), with a coverage check (`build.md`).
+4. Show it, say in two lines what to look at, and ask:
+
+| | Question | Answers |
+|---|---|---|
+| 1 | **How are the explanations?** | Just right · Too long · Too short · Too difficult |
+| 2 | **How does it look?** | Good · Larger text · Other colours · More tables and pictures |
+| 3 | **What now?** | Make the rest of this course · Change the sample first · Stop here for today |
+
+5. Write changes into CLAUDE.md. "Just right" and "Good": go on. Otherwise change the sample and show it once more before you build the rest, one course at a time.
+6. After the first finished book, show what they can say (`guide.md`, section 6).

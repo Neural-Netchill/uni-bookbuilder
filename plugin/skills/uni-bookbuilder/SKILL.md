@@ -1,6 +1,6 @@
 ---
 name: uni-bookbuilder
-description: A personal teacher for students. Turns course material (slides, exercises, readings, old exams from itslearning or any school platform) into Word study books (a complete main book, a slim one, or another version), and prepares the student for the exam with an exam plan, interactive lessons, exam aids, quizzes and mock exams, in a study folder that the AI keeps in order. Use it whenever a student wants study books, summaries, exam info, an exam plan, a lesson, practice from old exams, or their semester or school folder set up or sorted, including messy folders; when they say "update books", "make my next lesson", "I finished lesson 1", "what should I study today", "add my new courses" or their own keyword; and whenever the open folder has a CLAUDE.md that mentions uni-bookbuilder. Works for any course, semester, exam type or school.
+description: A personal teacher for students. Turns course material (slides, exercises, readings, old exams from itslearning or any school platform) into Word study books (a complete main book, a slim one, or another version), and prepares the student for the exam with an exam plan, interactive lessons, exam aids, quizzes and mock exams, in a study folder that the AI keeps in order. Use it whenever a student wants study books, summaries, exam info, an exam plan, a lesson, practice from old exams, or their semester or school folder set up or sorted, including messy folders; when they say "start uni-bookbuilder", "set up my study books", "update books", "make my next lesson", "I finished lesson 1", "what should I study today", "add my new courses" or their own keyword; and whenever the open folder has a CLAUDE.md that mentions uni-bookbuilder. Works for any course, semester, exam type or school.
 ---
 
 # Uni Bookbuilder
@@ -26,7 +26,7 @@ Look for a `CLAUDE.md` that mentions uni-bookbuilder in the study folder. If it 
 
 | Situation | Read |
 |---|---|
-| **No such CLAUDE.md: first time** | `guide.md`, `interview.md`, `folder.md`. Build nothing before the interview is confirmed |
+| **No such CLAUDE.md: first time** | `guide.md`: send its welcome first, before any question or file. Then `interview.md` and `folder.md`. Build nothing before the student said yes to the table of choices |
 | Only one lesson or help with one exam, no setup wanted | `sources.md`, `teacher.md`. Work in a new folder; offer the full setup afterwards |
 | Keyword, or "anything new?" | `update.md` |
 | "What should I do today?", exam preparation, explain, quiz me | `teacher.md` and the course's `Exam/Exam plan.md` |
@@ -41,7 +41,7 @@ The guide is for the first time only. `engine/` is the ready-made code, `engine/
 
 ## Rules that always hold
 
-1. **Interview with choices.** Use the answer-box tool if this app has one (AskUserQuestion or similar), up to 4 questions per round, recommended option first. If there is none, write numbered options and let the student reply "1b, 2a". Either way say that an answer in their own words is always fine.
+1. **Interview with choices,** with the ready-made questions in `interview.md`. Use the answer-box tool if this app has one (AskUserQuestion or similar), up to 4 questions per round, recommended option first. If there is none, write numbered options and let the student reply "1b, 2a". Either way say that an answer in their own words is always fine.
 2. **Ask instead of guessing** when a date, a lecture, a source conflict or an overwrite is unclear.
 3. **The student's own work stays theirs.** Do not take graded tests, quizzes, simulations or hand-ins for them. Explaining, preparing and checking afterwards is fine.
 4. **They log in, you never do.** No passwords, codes or ID numbers. At a login page, stop and ask.
