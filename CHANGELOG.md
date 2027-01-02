@@ -1,5 +1,12 @@
 # Changes
 
+## 1.6.0 (January 2027)
+- Explainer videos: moving drawings, a voice, subtitles, chapters and a question. One file for computer and phone, nothing to install. A free natural voice and an MP4 file are optional. [Watch the example](https://neural-netchill.github.io/uni-bookbuilder/video/).
+- Shorter lessons: about 90 minutes, one main idea on top of each page, half of every exam question solved for you, a list of pages at the start.
+- Fill-in templates for everything: lecture, theme, exam aid, cheat sheet, practice exam, lesson and video. A file with an empty field is not built, so nothing is forgotten.
+- Stricter rules for clear wording: the course's own terms, complete hints, examples that can be understood alone.
+- A list of optional outside tools for voices, pictures and video, with price, licence and what leaves your computer.
+
 ## 1.5.0 (January 2027)
 - A clear first conversation: a short welcome that explains what you get and how it works, then one question about how you want to start.
 - The interview has fixed questions with ready answers, so that every AI asks the same way. Four questions, then one table with everything it will make.

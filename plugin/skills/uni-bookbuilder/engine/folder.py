@@ -17,7 +17,7 @@ import argparse, csv, datetime, hashlib, json, os, re, shutil, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import notes as N
 
-SUBS = ['Exam', 'Exam/Old exams', 'Exam/Lessons', 'Lectures', 'Exercises', 'Extra material']
+SUBS = ['Exam', 'Exam/Old exams', 'Exam/Lessons', 'Lectures', 'Exercises', 'Videos', 'Extra material']
 TOP = {'CLAUDE.md', 'AGENTS.md', 'STATUS.md', 'INDEX.md'}
 COLS = ['path', 'date', 'source', 'added', 'used_in', 'note']
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()

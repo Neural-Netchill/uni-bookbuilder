@@ -75,6 +75,7 @@ A folder from before version 1.4: show what would change (one format each, aids 
 | Exam rules for this course, exam plan, practice exams | Exam |
 | Main book, slim book, exam aid or cheat sheet | The course folder itself, side by side |
 | Interactive lessons | Exam/Lessons |
+| Videos | Videos |
 | Rules and calendars for the whole school | General info |
 | A big activity with its own set of files | Its own special folder |
 

@@ -24,19 +24,6 @@ def fields(d):
     if r.returncode: die('lesson.js does not load\n' + r.stderr[-800:])
     return json.loads(r.stdout)
 
-SKELETON = '''// lesson.js. Format: references/lessons.md; every kind of page: _system/engine/lesson/example/lesson.js
-const LESSON = {
- id: '%(id)s',      // storage key: never change it after the student has started
- course: '%(course)s', title: '%(title)s', exam: '{{exam form and date}}', part: 'Part %(n)s of {{number of parts}}',
- lead: '{{two sentences: what you can do after this lesson, and how much of the exam it is}}',
- stops: [
-  {n:'{{name}}',min:20,core:1,d:'{{short description}}',take:'{{the one sentence to remember}}'}],
- screens: [
- {id:'l%(n)s-sheet',stop:0,k:'sheet',h:'What to take with you',html:`<p>This list was made from your mistakes in this lesson.</p>`,next:``}
- ],
- videos: {}
-};
-'''
 def new(data, n, title):
     data = Path(data).resolve()
     if not (data / 'config.js').is_file(): die(f'no config.js in {data}; run folder.py add-course first')
@@ -46,8 +33,10 @@ def new(data, n, title):
     if d.exists(): die(f'{d.name} already exists')
     (d / 'img').mkdir(parents=True); q = lambda s: s.replace('\\', '\\\\').replace("'", "\\'")
     slug = re.sub(r'[^a-z0-9]+', '-', data.name.lower()).strip('-')
-    (d / 'lesson.js').write_text(SKELETON % dict(id=f'{slug}-{int(n)}', course=q(course), title=q(title), n=int(n)), encoding='utf-8')
-    (d / 'films.js').write_text('// films.js: see _system/engine/lesson/example/films.js\nconst FILMS = {\n};\n', encoding='utf-8')
+    tpl = (HERE / 'starter' / 'lesson.js').read_text(encoding='utf-8')
+    for k, v in {'ID': f'{slug}-{int(n)}', 'COURSE': q(course), 'TITLE': q(title), 'N': str(int(n))}.items(): tpl = tpl.replace(f'@@{k}@@', v)
+    (d / 'lesson.js').write_text(tpl, encoding='utf-8')
+    shutil.copyfile(HERE / 'starter' / 'films.js', d / 'films.js')
     (d / 'widgets.js').write_text('// widgets.js: WIDGETS.name = (el, S, save, data, screen) => {...}; see _system/engine/lesson/example/widgets.js\n', encoding='utf-8')
     print('created', d, '\nstorage key', f'{slug}-{int(n)}')
 

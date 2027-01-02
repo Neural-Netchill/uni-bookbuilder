@@ -18,6 +18,8 @@ The quick-study book: `<Course> Slim Book.docx`. For someone who has a week, not
 5. During the semester: a new lecture goes into an existing theme if it fits. Ask before changing the map.
 
 ## A theme, in this order
+`book.py new <data> theme 2` gives a template with all of these blocks.
+
 | Block | Code | Content |
 |---|---|---|
 | Title and source line | `title`, `sub` | "Theme 2 · Structure and coordination"; lectures, dates, chapters, exercises |

@@ -2,6 +2,7 @@
 """book.py: builds and checks a book. Needs Node.js; LibreOffice and poppler for PDF and page pictures.
 
   doctor                                 what is installed, what is missing, what still works without it
+  new DATA lec 3                         fill-in template: lec N, theme N, slim_map, aid, cheat, practice. Never overwrites
   build DATA all|main|slim|info|MODULE.js  build, post-process, check links; result in DATA/out/ (all = the books this course has + exam info)
   coverage DATA lec3 SLIDES.pdf          slides that lec3.js never mentions, with their first words
   pages DATA/out/file.pdf FIRST LAST     contact sheet of rendered pages -> DATA/out/pages.png
@@ -34,15 +35,31 @@ def doctor():
         ('poppler (pdftotext, pdftoppm)', shutil.which('pdftotext') and shutil.which('pdftoppm'), False, 'without it: read the PDFs with another tool')]:
         print(('OK      ' if good else 'MISSING ') + name + ('' if good else ' -> ' + fix)); ok &= bool(good) or not need
     pw = n and subprocess.run([n, '-e', "try{require('playwright')}catch{require('playwright-core')}"], capture_output=True, env=node_env(), cwd=HERE).returncode == 0
-    print('OK      Playwright' if pw else 'MISSING Playwright -> npm install -g playwright (only to click through exam lessons automatically; without it, open them and click through)')
+    print('OK      Playwright' if pw else 'MISSING Playwright -> npm install -g playwright (only to check exam lessons and videos automatically; without it, open them and look)')
     try: import PIL; print('OK      Pillow')
     except ImportError: print('MISSING Pillow -> pip install pillow (pictures and contact sheets)')
     try: import matplotlib; print('OK      matplotlib')
     except ImportError: print('MISSING matplotlib -> pip install matplotlib (only for drawing your own graphs)')
     print('Books can be built.' if ok else 'Books cannot be built yet.'); sys.exit(0 if ok else 1)
+KINDS = {'lec': 1, 'theme': 1, 'slim_map': 0, 'aid': 0, 'cheat': 0, 'practice': 0}
+def new(data, kind, n=''):
+    data = Path(data).resolve()
+    if not (data / 'config.js').exists(): die(f'no config.js in {data}; run folder.py add-course first')
+    if kind not in KINDS: die('new what? ' + ', '.join(KINDS))
+    if bool(KINDS[kind]) != (n.isdigit() and int(n) > 0): die(f'{kind} needs a number, for example: new DATA {kind} 1' if KINDS[kind] else f'{kind} takes no number')
+    n = str(int(n)) if n else ''; f = data / f'{kind}{n}.js'
+    if f.exists(): die(f'{f.name} already exists; edit it instead')
+    f.write_text((HERE / 'starter' / f'{kind}.js').read_text(encoding='utf-8').replace('@@N@@', n), encoding='utf-8')
+    print(f'created {f}\nFill in every {{{{...}}}}. Then: book.py build DATA', {'lec': 'main', 'theme': 'slim', 'slim_map': 'slim'}.get(kind, f.name))
+def unfilled(data, what):
+    import re
+    files = [data / what] if what.endswith('.js') else [f for f in sorted(data.glob('*.js')) if re.fullmatch({'main': r'config|info|lec\d+', 'slim': r'config|info|theme\d+|slim_map', 'info': r'config|info'}[what], f.stem)]
+    left = [(f.name, i, l.strip()) for f in files if f.exists() for i, l in enumerate(f.read_text(encoding='utf-8').splitlines(), 1) if '{{' in re.sub(r'(^|\s)//.*', '', l)]
+    if left: die(f'{len(left)} lines still have an empty {{{{...}}}} field. Fill it in, or delete the block. First ones:\n' + '\n'.join(f'  {a} line {i}: {l[:110]}' for a, i, l in left[:12]))
 def build(data, what):
     data = Path(data).resolve(); out = data / 'out'; out.mkdir(exist_ok=True); env = node_env()
     if not (data / 'config.js').exists(): die('no config.js in ' + str(data))
+    if what.endswith('.js') or what in ('main', 'slim', 'info'): unfilled(data, what)
     course = run_quiet(['node', '-p', f'require({str(data / "config.js")!r}).COURSE'.replace("\\\\", "/")], env)
     if what.endswith('.js'):
         run(['node', HERE / 'build_extra.js', data, what], env=env); raw = 'extra_raw.docx'
@@ -122,6 +139,7 @@ def pages(pdf, a, b):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['doctor']: doctor()
+    elif len(a) in (3, 4) and a[0] == 'new': new(*a[1:])
     elif len(a) == 3 and a[0] == 'build': build_all(a[1]) if a[2] == 'all' else build(a[1], a[2])
     elif len(a) == 4 and a[0] == 'coverage': coverage(*a[1:])
     elif len(a) == 4 and a[0] == 'pages': pages(*a[1:])

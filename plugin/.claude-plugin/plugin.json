@@ -1,8 +1,8 @@
 {
   "name": "uni-bookbuilder",
   "displayName": "Uni Bookbuilder",
-  "version": "1.5.0",
-  "description": "A personal teacher for students: turns your course material into Word study books, prepares you for the exam with a plan, interactive lessons and mock exams, and keeps your study folder in order.",
+  "version": "1.6.0",
+  "description": "A personal teacher for students: turns your course material into Word study books, prepares you for the exam with a plan, interactive lessons, explainer videos and mock exams, and keeps your study folder in order.",
   "author": { "name": "Neural-Netchill", "url": "https://github.com/Neural-Netchill" },
   "homepage": "https://neural-netchill.github.io/uni-bookbuilder/",
   "license": "LicenseRef-Personal-Study"

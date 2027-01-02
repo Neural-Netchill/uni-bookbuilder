@@ -2,7 +2,7 @@
 
 A lesson is one page that the student works through: short stops with pictures, films with a voice, sliders, guided exam questions with instant checks, and at the end a list of their own mistakes. It opens in any browser as one file, also without internet and without Claude.
 
-**Contents:** When · Prepare · Build · The rules · Three reviews · Kinds of pages · Calculated answers · Films and widgets · Language and look · Deliver · Reading the results · Next lesson
+**Contents:** When · Prepare · Build · Compact · The rules · Three reviews · Kinds of pages · Calculated answers · Films and widgets · Language and look · Deliver · Reading the results · Next lesson
 
 ## When
 Offer lessons for every written exam, and for the topics of an oral exam or report that must be understood. Agree on the plan first (`teacher.md`). Say that a lesson takes a good part of their AI usage, so you make one at a time. They only want a quick explanation or a quiz? Then the sections on that in `teacher.md` are enough.
@@ -11,16 +11,26 @@ Offer lessons for every written exam, and for the topics of an oral exam or repo
 1. **Exam map** (`teacher.md`): which topics, with which share, asked in which way.
 2. **Sources for this part:** the lecture and theme in the books, old exam questions with their solutions, exercises. Read them completely. Solve every question yourself, recompute it with code, and compare with the official solution.
 3. **The student:** CLAUDE.md, the mistakes in `Exam plan.md`, and every comment they made about earlier lessons.
-4. **Outline:** 5 to 7 stops of 15 to 35 minutes. Mark the ones that matter most as `core`. In each stop: something to feel or guess, a film or a moving chart, a guided exercise with small numbers, a real or exam-style question. The last stop is "from memory".
+4. **Outline:** three or four stops, about 90 minutes and 15 pages in total. Mark the ones that matter most as `core`. In each stop: something to guess, a film, one exam or exam-style question with half of it solved. The last stop is "from memory". Everything that is nice but not needed (sliders, order pages, repairs) goes to an optional stop with `extra: 1`.
 
 ## Build
 ```
 python _system/engine/lesson.py new   "_system/books/S1 Autumn 2026 - <Course>" 1 "Costs and breakeven"
 python _system/engine/lesson.py check "_system/books/S1 Autumn 2026 - <Course>/lesson-1"
 ```
-`new` makes `lesson.js` (texts, questions, answers), `films.js`, `widgets.js` and `img/`. **Read `_system/engine/lesson/example/` first:** it shows every kind of page. Copy its shape, never its content. Leave `helpers.js`, `engine.js` and `style.css` alone.
+`new` makes a template with every kind of page you need: `lesson.js` (texts, questions, answers), `films.js`, `widgets.js` and `img/`. Fill in each `{{...}}`, copy a page for more questions, delete what does not fit. **Read `_system/engine/lesson/example/` first:** it shows every kind of page. Copy its shape, never its content. Leave `helpers.js`, `engine.js` and `style.css` alone.
 
 Write one stop at a time and run `check` after each. It recomputes every sum, finds missing hints and wrong references, packs the page and, if Playwright is installed, clicks through it on a wide screen and on a phone. Look at the pictures of the pages it saves. `check` cannot judge whether an explanation is good: that is what the three reviews are for.
+
+## Compact
+Students finish a short lesson and give up on a long one. So `LESSON.compact: 1` is the standard; turn it off only if they ask for more practice.
+- At most 18 pages, 45 answer boxes and 110 minutes, optional stops not counted. `check` warns above that.
+- Every page opens with `idea`: one full sentence with the one thing to remember.
+- Then a story of two to four sentences and **one** data table. The printed exam text is in a fold; in Exam mode it is open.
+- **Solve one half, let them do the other.** `x` on a block is a solved table, the next block asks for the same with other numbers. Never the same sum twice.
+- `fastOnly: 1` on a part: only in Exam mode. `fcarry` on a page: data shown only in Exam mode.
+- Written questions: two or three quick choices that lead to the answer, then a full answer to keep.
+- `breaks: [1]` suggests a break after stop 1 (counted from 0). The start page lists the pages of each stop by itself.
 
 ## The rules
 They come from students who worked through such lessons and said what stopped them.
@@ -36,7 +46,7 @@ They come from students who worked through such lessons and said what stopped th
 - When the answer is a table or a statement, show the empty form with the known numbers and ? for the rest.
 
 **One small step at a time**
-- One sum per step. A label is a full question; a hint is one instruction with the names of the numbers ("Fixed costs + the profit that you want"). Never "do the same again".
+- One sum per step. A label is a full question; a hint is one instruction with the names of the numbers ("Fixed costs + the profit that you want"). Never "do the same again" or "as before". A sum with more than three numbers becomes two sums.
 - A formula box in words on every page with calculations: numbered steps, each with a plain question, with the same names as the answer boxes, and a tiny worked example.
 - Give the mistakes that students really make as `traps`, each with a message that says what went wrong.
 
@@ -46,6 +56,7 @@ They come from students who worked through such lessons and said what stopped th
 
 **Exact words**
 - Use the course's own term everywhere, one term for one thing. The plain meaning stands beside it.
+- No everyday stand-in for a term: not "gain" for profit or "bill" for cost. Labels, formulas and table heads use the exam's word.
 - Every sentence must be clear on its own page. Quiz items are small complete cases of two or three sentences, with the reason after the answer.
 - Say what a rule assumes and when it stops working.
 - If the exam is mostly calculations, keep written questions few and give ready sentences to adapt. If it is mostly text, turn it around: more `write` pages with marking points.
@@ -64,14 +75,14 @@ Read the whole lesson three times, each time as someone else, and fix what you f
 Tell the student in one line what you could not check.
 
 ## Kinds of pages
-Every page: `id` (unique in the whole lesson), `stop` (from 0), `k`, `h` (heading). `src`, `pts`, `min` name the exam question.
+Every page: `id` (unique in the whole lesson), `stop` (from 0), `k`, `h` (heading), `idea` (the main idea, one sentence). `src`, `pts`, `min` name the exam question.
 
 | `k` | Use it for | Fields |
 |---|---|---|
 | `choice` | A guess at the start, a concept, multiple choice | `html`, `opts [{t, why, ok:1}]`, `guess:1` if a wrong answer is no mistake, `after` |
 | `film` | One idea in 4 to 8 moving steps | `film`, `after`, `watch [url, title, what to look at]` |
 | `widget` | A moving chart, sorting, an exercise with small numbers | `w`, `html`, `data`, `sort`, `end`, `parts`, `form`, `carry`, `after` |
-| `exam` | A full exam question | `paper` (as printed), `words`, `given` (the story and the plan), `form`, `parts`, `write` (model answer), `why` (source, notes), `min` |
+| `exam` | A full exam question | `paper` (as printed), `words`, `given` (the story and the plan), `form`, `parts`, `write` (model answer), `why` (source, notes), `min`, `fcarry` |
 | `write` | An explanation in their own words | `q` or `paper`, `html`, `rubric` (marking points), `model`, `minWords` |
 | `order` | Steps from memory | `html`, `steps` (right order, 3 to 11), `asks` (one guiding question per step) |
 | `drill` | Which method, term or theory fits? | `html`, `types`, `items [[case, type number, where to read, reason]]` |
@@ -80,10 +91,10 @@ Every page: `id` (unique in the whole lesson), `stop` (from 0), `k`, `h` (headin
 
 Any page with a task can take `paper`, `words [[term, meaning]]` and `carry` where the table shows them or where data is needed again. Helpers for text: `tbl()`, `flow()`, `box()`, `duo()`, `cut()`, `frac()`, `plan()`, `Q()`, `again()`, `ai()`.
 
-`LESSON` itself: `id` (storage key, **never change it once the student has started**), `course`, `title`, `exam`, `part`, `lead`, `stops [{n, min, core, d, take}]`, `screens`, `videos {stop number from 1: [[title, url]]}`, and if useful `learner` (one phrase for the AI help, no private details), `breakMin`, `accent`.
+`LESSON` itself: `id` (storage key, **never change it once the student has started**), `course`, `title`, `exam`, `part`, `lead`, `stops [{n, min, core, extra, d, take}]`, `screens`, `compact`, `breaks`, `videos {stop number from 1: [[title, url]]}`, and if useful `learner` (one phrase for the AI help, no private details), `breakMin`, `accent`.
 
 ## Calculated answers
-`parts` is a list. `{g: 'Title', t: 'why this block'}` starts a block; blocks open one after another.
+`parts` is a list. `{g: 'Title', t: 'why this block', x: 'solved table'}` starts a block; blocks open one after another.
 
 A number: `{id, label, sub, u, ans, how, hint, err, traps: [[wrong value, message]], tol, pct: 1, final: 1}`
 A choice: `{id, pick: 1, label, opts, ok, how, hint, err, final: 1}`
@@ -93,6 +104,8 @@ A choice: `{id, pick: 1, label, opts, ok, how, hint, err, final: 1}`
 
 ## Films and widgets
 **Film:** an SVG plus spoken sentences. `data-s="2-"` shows a part from step 2 on, `"1-3"` during steps 1 to 3 (counted from 0). `data-m="0:0,0;2:40,60;3:0,0,1.5,1"` moves (x, y) and stretches it (sx, sy) from that step on. Let things really move from cause to effect, one new idea per step, and end with the link to the exam. Colours come from classes: `fi` black, `fr` red, `fm` grey, `st` and `sr` lines, text `b`, `s`, `r`, `w`.
+
+**Film or video?** A film is a minute inside a lesson. A whole topic or lecture is a video (`videos.md`).
 
 **Widget:** a function in `widgets.js`. Use `slider()` with `dial()`, so that every number can also be typed; prices move by 0.1, counts by whole steps. `sorter` is ready-made. Never show a meaning only by colour.
 

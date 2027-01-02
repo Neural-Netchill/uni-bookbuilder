@@ -5,7 +5,7 @@
 2. Read [STATUS.md](STATUS.md): what is done and what comes next.
 3. Use [INDEX.md](INDEX.md) to find a file.
 
-If the `uni-bookbuilder` skill is available, use it: it has the full method. Without it, this file and `_system/engine/` (run `folder.py --help`, `book.py --help`, `lesson.py --help`, `reorganize.py --help`) are enough to continue in the same style; copy the shape of the newest modules in `_system/books/`.
+If the `uni-bookbuilder` skill is available, use it: it has the full method. Without it, this file and `_system/engine/` (run `folder.py --help`, `book.py --help`, `lesson.py --help`, `video.py --help`, `reorganize.py --help`) are enough to continue in the same style; copy the shape of the newest modules in `_system/books/`.
 
 ## Choices
 | Setting | Choice |
@@ -39,7 +39,7 @@ None yet.
 {{Course platform, exam plan, timetable, other places, one per line with link}}
 
 ## Structure and names
-- `<Semester>/<Course>/` holds the chosen books and the exam aid or cheat sheet side by side, and `Exam` (with `Old exams` and `Lessons`), `Lectures`, `Exercises`, `Extra material`; special folders only when needed.
+- `<Semester>/<Course>/` holds the chosen books and the exam aid or cheat sheet side by side, and `Exam` (with `Old exams` and `Lessons`), `Lectures`, `Exercises`, `Videos`, `Extra material`; special folders only when needed.
 - Files: `04a_(25 Sep) Original title.pdf` = lecture 4, first file, held 25 September. `00a_` = for the whole course.
 - Every document once: the newest version, in one format (books in Word, aids in PDF). Earlier ones go to `_system/archive/Earlier versions/` with `folder.py retire`. No empty folders.
 - `General info/` = school-wide documents. `_system/` = code, book text, backups; do not tidy it.

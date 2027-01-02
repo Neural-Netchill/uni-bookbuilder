@@ -52,5 +52,12 @@ if(/\{\{|TODO|lorem ipsum/i.test(all))err('text','a placeholder is left ({{...}}
 if(/<(?:img|script|iframe)[^>]+src=["']https?:/i.test(all))err('text','pictures and scripts from other sites do not load everywhere; put them in the folder');
 Object.values(L.videos||{}).flat().forEach(v=>{if(!/^https:\/\//.test(v[1]))err('videos',`"${v[0]}" has no https link`)});
 if(!film)warn('LESSON','no film');
+// compact lessons: about 90 minutes, one main idea per page, a limited number of boxes
+if(L.compact){const main=L.screens.filter(s=>!L.stops[s.stop]?.extra),box=main.flatMap(s=>s.parts||[]).filter(p=>!p.g&&!p.fastOnly).length,min=L.stops.reduce((a,s)=>a+(s.extra?0:s.min),0);
+  if(main.length>18)warn('compact',`${main.length} pages; aim for 18 or fewer, or move some to a stop with extra: 1`);if(box>45)warn('compact',`${box} answer boxes; aim for 45 or fewer: solve half of each question in a table ("x")`);if(min>110)warn('compact',`${min} minutes; aim for about 90`);
+  for(const s of main)if(!s.idea&&['film','widget','exam','write','order'].includes(s.k))err('page '+s.id,'"idea" is missing: the one sentence this page is about')}
+for(const b of L.breaks||[])if(!L.stops[b]||b===L.stops.length-1)err('LESSON',`breaks: no stop comes after stop number ${b} (counted from 0)`);
+// words that leave the learner guessing
+for(const s of L.screens)for(const p of s.parts||[])for(const k of ['hint','err'])if(/\b(same again|do the same|as before|see above|like before|the same sum)\b/i.test(p[k]||''))warn('page '+s.id+' '+p.id,`"${k}" points to something the learner must search for; write the full instruction with the names of the numbers`);
 console.log(`${L.title}: ${L.stops.length} stops, ${L.screens.length} pages, ${calcs} with calculations, ${film} films, ${L.stops.reduce((a,s)=>a+s.min,0)} minutes`);
 W.forEach(x=>console.log('look at   ',x));E.forEach(x=>console.log('ERROR     ',x));console.log(E.length?`${E.length} errors`:'content ok');process.exit(E.length?1:0);

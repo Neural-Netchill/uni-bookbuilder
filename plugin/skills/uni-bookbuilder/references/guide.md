@@ -15,7 +15,7 @@ Look at your own tools first (section 2), without telling the student. Then send
 > |---|---|
 > | **Main book** | Everything from the lectures, explained in order |
 > | **Slim book** | The short version, for quick study |
-> | **Exam help** | A plan from old exams, interactive lessons, practice |
+> | **Exam help** | A plan from old exams, interactive lessons, practice, explainer videos |
 > | **A tidy folder** | I name, sort and update the files for you |
 >
 > **How it goes:** you answer a few questions → I make one sample lecture → you say what to change → I make the rest.

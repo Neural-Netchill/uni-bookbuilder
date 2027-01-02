@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uni Bookbuilder: study books and a personal teacher</title>
-<meta name="description" content="A free AI skill that turns your course material into two study books, prepares you for the exam with interactive lessons, and keeps your study folder in order.">
+<meta name="description" content="A free AI skill that turns your course material into two study books, prepares you for the exam with interactive lessons and explainer videos, and keeps your study folder in order.">
 <meta property="og:title" content="Uni Bookbuilder">
-<meta property="og:description" content="Study books, interactive exam lessons and a plan, made from your own course material.">
+<meta property="og:description" content="Study books, interactive exam lessons, explainer videos and a plan, made from your own course material.">
 <style>
 @font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Atkinson;src:url(fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -63,6 +63,12 @@ tbody th{background:#f1f4fa;width:22%}
 .tree li{padding:.2rem 0}
 .tree span{color:#52658c}
 
+.film{display:block;text-decoration:none;border-radius:10px;overflow:hidden}
+.film img{display:block;width:100%;height:auto}
+.film span{display:block;background:var(--green);color:#fff;font-weight:700;padding:.7rem 1rem}
+.film:hover span{background:#164f22}
+.film:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+
 .install ol{margin:0;padding-left:1.4rem;max-width:62ch}
 .install li{padding:.3rem 0 .3rem .3rem}
 .install li::marker{font-weight:700;color:var(--red)}
@@ -98,7 +104,7 @@ footer p{margin:0}
    <h1>Two study books per course, and a teacher for the exam</h1>
    <p class="lead">Uni Bookbuilder is a free skill for Claude and other AI helpers. It reads your slides, exercises and old exams, writes the books, prepares you for the exam, and keeps your study folder in order.</p>
    <a class="get" href="#install">Install it</a>
-   <p class="small"><a href="lesson/">Try the example lesson</a>. Free for your own studies.</p>
+   <p class="small">Or first <a href="lesson/">try a lesson</a> and <a href="video/">watch a video</a> it made. Free for your own studies.</p>
   </div>
   <div class="books">
    <figure class="thick"><img src="img/main-book.png" width="910" height="1286" alt="A page from a main book: lecture 1 with an overview box, a table of cost types and a graph from the slides"><figcaption><strong>Main book</strong>Everything in the course, lecture by lecture</figcaption></figure>
@@ -131,12 +137,41 @@ footer p{margin:0}
   <div>
    <h2>Then it gets you ready for the exam</h2>
    <p><strong>It starts with the old exams.</strong> It asks you for every past paper you can get, counts which topics come up most, and makes a plan for the days you have.</p>
-   <p><strong>It teaches one part at a time.</strong> Each lesson is a page with short films, sliders and guided exam questions. It checks every step, tells you what went wrong, and has breaks built in.</p>
+   <p><strong>It teaches one part at a time.</strong> Each lesson is a page with short films, sliders and guided exam questions. Half of each question is solved for you, you do the other half. It checks every step and tells you what went wrong. A full lesson takes about 90 minutes, with breaks built in.</p>
    <p><strong>It remembers your mistakes.</strong> The next lesson repeats them with new numbers. At the end you take a mock exam and get a short overview of what you, not everyone, should look at once more.</p>
    <a class="get" href="lesson/">Try the example lesson</a>
    <p class="small">About an hour, or just click around. Everything in it is invented.</p>
   </div>
   <img src="img/lesson.png" width="1200" height="740" style="width:100%;height:auto;display:block" alt="Part of a lesson: the first answer, 60 minus 35, is marked right. The second answer is wrong, and the page explains that the student divided by the price instead of the contribution margin.">
+ </div>
+</section>
+
+<section>
+ <div class="wrap two">
+  <a class="film" href="video/"><img src="img/video.png" width="1600" height="900" alt="A scene from the example video: a soup truck beside a card that says: every month, truck and permit, 4,500, fixed cost."><span>Watch the example, 47 seconds</span></a>
+  <div>
+   <h2>Missed a lecture? Watch it</h2>
+   <p>Ask for a video about a topic. It tells a small story, explains the idea from zero, stops once to ask you a question, and shows what to look for in the exam.</p>
+   <p>Every video has subtitles, chapters and a speed button, and fits a computer and a phone. It is one file that opens in any browser.</p>
+   <p><strong>Nothing to install.</strong> Your browser reads the text aloud. If you want a more natural voice, as in the example, the skill helps you add a free one.</p>
+  </div>
+ </div>
+</section>
+
+<section class="desk">
+ <div class="wrap">
+  <h2>Everything it can make</h2>
+  <p>Each one starts from a template, so that no part is forgotten.</p>
+  <div class="scroll"><table class="say">
+   <tbody>
+    <tr><th scope="row">Main book and slim book</th><td>The course in full, and the short version to revise from</td></tr>
+    <tr><th scope="row">Exam aid</th><td>For exams where you may bring notes: a finder, all definitions and formulas, then each topic with steps, a solved question and sentences to adapt</td></tr>
+    <tr><th scope="row">Cheat sheet</th><td>One or two pages to learn by heart or glance at</td></tr>
+    <tr><th scope="row">Practice exam</th><td>New questions in the style of your exam, with an answer key that explains every option</td></tr>
+    <tr><th scope="row">Exam plan</th><td>What old exams ask, what to do each day, and your mistakes so far</td></tr>
+    <tr><th scope="row">Lessons and videos</th><td>To work through, or to watch first</td></tr>
+   </tbody>
+  </table></div>
  </div>
 </section>
 
@@ -169,7 +204,7 @@ footer p{margin:0}
      <li>INDEX.md <span>every file and where it is used</span></li>
      <li><strong>S1 Autumn 2026</strong>
       <ul><li><strong>Your course</strong>
-       <ul><li>Main Book</li><li>Slim Book</li><li>Exam Aid</li><li>Exam <span>old exams, plan, lessons</span></li><li>Lectures</li><li>Exercises</li><li>Extra material</li></ul></li></ul></li>
+       <ul><li>Main Book</li><li>Slim Book</li><li>Exam Aid</li><li>Exam <span>old exams, plan, lessons</span></li><li>Lectures</li><li>Exercises</li><li>Videos</li><li>Extra material</li></ul></li></ul></li>
      <li><strong>S2 Spring 2027</strong></li>
     </ul></li>
   </ul>
@@ -186,6 +221,7 @@ footer p{margin:0}
     <tr><th scope="row">“Quiz me on lecture 3”</th><td>One question at a time, with feedback</td></tr>
     <tr><th scope="row">“Plan my exam prep”</th><td>What the exam asks most, and a day-by-day plan</td></tr>
     <tr><th scope="row">“Make my first lesson”</th><td>An interactive page with films and guided exam questions</td></tr>
+    <tr><th scope="row">“Make a video about lecture 4”</th><td>The lecture explained from zero, one topic per video</td></tr>
     <tr><th scope="row">“What should I do today?”</th><td>Today’s step, starting with what went wrong last time</td></tr>
     <tr><th scope="row">“Here is an old exam”</th><td>It is filed, added to the plan and used for practice</td></tr>
     <tr><th scope="row">“Sort my old folder”</th><td>Files you already have, put in order after your yes</td></tr>
@@ -239,8 +275,8 @@ footer p{margin:0}
    <div><h3>You can see what the AI added</h3><p>Anything that does not come from your teacher’s files carries this label: <mark>AI-generated</mark>. AI makes mistakes, so check important facts against the slides.</p></div>
    <div><h3>Your work stays yours</h3><p>It does not take graded tests or write hand-ins for you, and the boxes for your own notes are left to you. What you write there stays when a book is updated.</p></div>
    <div><h3>You log in yourself</h3><p>It never asks for your password, and it asks before it moves, replaces or deletes your files.</p></div>
-   <div><h3>Keep books and lessons to yourself</h3><p>They are built from your teachers’ material and old exams. Share the link to this page with classmates, not the finished files, unless your teacher says it is fine.</p></div>
-   <div><h3>The first round takes the most</h3><p>A full semester uses a lot of your AI limit, and so does a lesson. Start with one course, and one lesson at a time.</p></div>
+   <div><h3>Keep what it makes to yourself</h3><p>They are built from your teachers’ material and old exams. Share the link to this page with classmates, not the finished files, unless your teacher says it is fine.</p></div>
+   <div><h3>The first round takes the most</h3><p>A full semester uses a lot of your AI limit, and so does a lesson or a long video. Start with one course, and one lesson at a time.</p></div>
    <div><h3>Follow your school’s AI rules</h3><p>Check whether you may bring AI-made notes to an exam before you rely on them.</p></div>
   </div>
  </div>

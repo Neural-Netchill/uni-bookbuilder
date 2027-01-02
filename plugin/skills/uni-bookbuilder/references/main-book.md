@@ -40,6 +40,8 @@ Sections and anchors: Exam (`info_exam`), Requirements and deadlines (`info_req`
 
 ## Anatomy of a lecture
 ### Order of blocks in every lecture
+`book.py new <data> lec 3` gives a template with all of these blocks, in this order.
+
 | # | Block | Anchor | Content |
 |---|---|---|---|
 | 1 | H1 "Lecture N · D Mon YYYY" (new page) | `sN` | Date = day the lecture is actually held. |

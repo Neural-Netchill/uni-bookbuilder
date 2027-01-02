@@ -36,7 +36,7 @@ Always show it, so that nobody is surprised by a setting they never saw:
 > | Language | `<language>` |
 > | Look | Red titles, blue text, green links |
 > | Exam | `<form and date, or "not found yet, I will look">` |
-> | Exam help | Plan, interactive lessons, practice, mock exam |
+> | Exam help | Plan, interactive lessons, practice, mock exam. Videos when you ask for one |
 > | Files from | `<sources>`. I may download course files without asking each time |
 > | Saved in | `<folder, or "you save what I send">` |
 > | Updates | You say "update books"; I show what is new and wait for your OK |

@@ -11,7 +11,11 @@ A book is a set of small text modules in `_system/books/<semester> - <course>/`.
 If the folder has no working engine, run `init` again from the skill: it updates the engine and keeps everything else.
 
 ## 2. Write the modules
-`add-course` puts a starter `config.js` and `info.js` in the data folder; fill in both. For the rest, copy the matching file from `assets/example/` and replace all content.
+`add-course` puts a starter `config.js` and `info.js` in the data folder; fill in both. For the rest, start from a template:
+```
+python _system/engine/book.py new "_system/books/S1 Autumn 2026 - <Course>" lec 3
+```
+The kinds are `lec` and `theme` (with a number), `slim_map`, `aid`, `cheat` and `practice`. A template has every block in the right order, with `{{...}}` where your content goes. Fill in every field, repeat a block as often as the source needs, and delete blocks that do not fit. The build stops at a field that is still empty and says where. It never overwrites a file. `assets/example/` shows finished ones.
 
 | File | For |
 |---|---|
@@ -22,6 +26,7 @@ If the folder has no working engine, run `init` again from the skill: it updates
 | `config.js`: `BOOKS`, `MAIN_NAME`, `SLIM_NAME` | Which books and versions this course has (`versions.md`) |
 | `practice.js`, `aid.js` ... | Extras |
 | `lesson-1/`, `lesson-2/` ... | Interactive lessons, built with `lesson.py` (`lessons.md`) |
+| `video-1/`, `video-2/` ... | Videos, built with `video.py` (`videos.md`) |
 
 Text marks: `**bold**`, `[text](#anchor)`, `[text](https://...)`, `⟪AI⟫` label, `⟦x⟧` black formula text.
 Blocks: `P B N H1 H2 H3 T Box Manual calc Img TAccounts ExNote Rule Ex Sub gap back`; the comments in `blib.js` explain each.

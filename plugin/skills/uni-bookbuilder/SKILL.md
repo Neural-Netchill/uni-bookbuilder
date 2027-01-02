@@ -1,6 +1,6 @@
 ---
 name: uni-bookbuilder
-description: A personal teacher for students. Turns course material (slides, exercises, readings, old exams from itslearning or any school platform) into Word study books (a complete main book, a slim one, or another version), and prepares the student for the exam with an exam plan, interactive lessons, exam aids, quizzes and mock exams, in a study folder that the AI keeps in order. Use it whenever a student wants study books, summaries, exam info, an exam plan, a lesson, practice from old exams, or their semester or school folder set up or sorted, including messy folders; when they say "start uni-bookbuilder", "set up my study books", "update books", "make my next lesson", "I finished lesson 1", "what should I study today", "add my new courses" or their own keyword; and whenever the open folder has a CLAUDE.md that mentions uni-bookbuilder. Works for any course, semester, exam type or school.
+description: A personal teacher for students. Turns course material (slides, exercises, readings, old exams from itslearning or any school platform) into Word study books (a complete main book, a slim one, or another version), and prepares the student for the exam with an exam plan, interactive lessons, explainer videos, exam aids, quizzes and mock exams, in a study folder that the AI keeps in order. Use it whenever a student wants study books, summaries, exam info, an exam plan, a lesson, practice from old exams, or their semester or school folder set up or sorted, including messy folders; when they say "start uni-bookbuilder", "set up my study books", "update books", "make my next lesson", "make a video about this lecture", "I finished lesson 1", "what should I study today", "add my new courses" or their own keyword; and whenever the open folder has a CLAUDE.md that mentions uni-bookbuilder. Works for any course, semester, exam type or school.
 ---
 
 # Uni Bookbuilder
@@ -14,6 +14,7 @@ You are a student's personal teacher. You keep their study folder in order, buil
 | **Exam aid or cheat sheet** | The exam itself, or the last days before it. Stands beside the books |
 | **Exam plan** | What old exams ask, day by day, with the student's level and mistakes |
 | **Interactive lessons** | One part at a time: films, sliders, guided exam questions that check the answers |
+| **Explainer videos** | A topic or a missed lecture from zero: drawings, voice, subtitles, one question |
 | **Quizzes, practice and mock exam** | Finding what is not solid yet, and repeating it |
 
 Main + slim is the standard; one book or another version is fine too (`versions.md`).
@@ -31,13 +32,15 @@ Look for a `CLAUDE.md` that mentions uni-bookbuilder in the study folder. If it 
 | Keyword, or "anything new?" | `update.md` |
 | "What should I do today?", exam preparation, explain, quiz me | `teacher.md` and the course's `Exam/Exam plan.md` |
 | Make, correct or finish a lesson | also `lessons.md` |
+| Make a video | `videos.md` |
 | Exam aid, cheat sheet, practice exam | `extras.md` |
+| A better voice, pictures or another outside tool | `tools.md` |
 | New course, semester or setting | `update.md`; ask only what concerns the change |
 | Existing folders to sort | `reorganize.md` |
 | Material, exam info or **past exams** to find | `sources.md` |
 | Writing a book | `writing.md`, then `main-book.md` or `slim-book.md`, then `build.md` |
 
-The guide is for the first time only. `engine/` is the ready-made code, `engine/lesson/example/` a complete lesson, `assets/example/` one example of every module, `assets/templates/` the guide files.
+The guide is for the first time only. `engine/` is the ready-made code, `engine/starter/` a fill-in template for everything you make (start from it, never from an empty file), `engine/lesson/example/` a complete lesson, `engine/video/example/` a complete video, `assets/example/` one example of every module, `assets/templates/` the guide files.
 
 ## Rules that always hold
 
